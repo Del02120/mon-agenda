@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon essentiel">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF8F3">
+<title>Mon essentiel - TEST</title>
+
+<style>
+:root {
+    --ivoire: #FAF8F3;
+    --beige: #E8DED0;
+    --taupe: #B4A293;
+    --brun: #65564A;
+
+    --maison: #F5DFA1;
+    --sodelange: #C5DBEF;
+    --coachings: #DCC9EB;
+    --administratif: #F0D1B7;
+    --famille: #F0CCD5;
+    --pour-moi: #D3E3CE;
+    --rdv: #EAA5A5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--ivoire);
+    color: var(--brun);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 28px 15px 20px;
+}
+
+header h1 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 38px;
+    margin: 0;
+}
+
+header p {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    color: #89796B;
+    margin-top: 8px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--beige);
+    border-bottom: 1px solid var(--beige);
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: var(--brun);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+nav button:hover {
+    background: #F0EAE2;
+}
+
+nav button.active {
+    background: var(--beige);
+    font-weight: 600;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 25px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 28px;
+}
+
+.date {
+    color: #89796B;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.semaine {
+    background: var(--beige);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--beige);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.panel h3 {
+    font-weight: 500;
+    margin-top: 0;
+}
+
+.placeholder {
+    color: #89796B;
+    font-size: 14px;
+}
+
+/* ECRAN DE CONNEXION */
+
+.connexion-conteneur {
+    max-width: 440px;
+    margin: 35px auto;
+    padding: 15px;
+}
+
+.connexion-carte {
+    background: white;
+    border: 1px solid var(--beige);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.connexion-carte h2 {
+    text-align: center;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.connexion-intro {
+    text-align: center;
+    color: #89796B;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.cadenas {
+    text-align: center;
+    font-size: 30px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--beige);
+    border-radius: 9px;
+    background: var(--ivoire);
+    color: var(--brun);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+input:focus {
+    outline: 2px solid var(--taupe);
+}
+
+.champ-mot-de-passe {
+    position: relative;
+}
+
+.champ-mot-de-passe input {
+    padding-right: 85px;
+}
+
+#voir-mot-de-passe {
+    position: absolute;
+    top: 13px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    color: var(--brun);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.bouton-principal {
+    width: 100%;
+    border: none;
+    background: var(--brun);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.bouton-principal:hover {
+    background: #79695D;
+}
+
+.bouton-principal:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#message-connexion {
+    color: #A44747;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.espace-personnel {
+    text-align: center;
+    color: #89796B;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+#bouton-deconnexion {
+    background: var(--beige);
+    color: var(--brun);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+#chargement {
+    text-align: center;
+    color: #89796B;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px 10px 12px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        gap: 4px;
+        padding: 8px;
+    }
+
+    nav button {
+        flex: 1 1 30%;
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .connexion-conteneur {
+        margin: 20px auto;
+    }
+
+    .connexion-carte {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div style="background:#F6D6AD; color:#854D0E; text-align:center; padding:8px; font-size:13px; font-weight:bold;">
+    ⚠ VERSION TEST — Données fictives
+</div>
+
+<header>
+    <h1>Mon essentiel</h1>
+    <p>Mon quotidien, à mon rythme</p>
+</header>
+
+<div id="chargement" role="status">
+    Ouverture de mon espace...
+</div>
+
+<!-- ECRAN DE CONNEXION -->
+
+<section id="espace-connexion" hidden>
+
+    <div class="connexion-conteneur">
+
+        <div class="connexion-carte">
+
+            <div class="cadenas">🔒</div>
+
+            <h2>Bienvenue dans mon espace</h2>
+
+            <p class="connexion-intro">
+                Connectez-vous pour retrouver votre quotidien.
+            </p>
+
+            <form id="formulaire-connexion">
+
+                <label for="email">Adresse e-mail</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Votre adresse e-mail"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="mot-de-passe">Mot de passe</label>
+
+                <div class="champ-mot-de-passe">
+
+                    <input
+                        type="password"
+                        id="mot-de-passe"
+                        placeholder="Votre mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="voir-mot-de-passe"
+                    >
+                        Afficher
+                    </button>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="bouton-connexion"
+                    class="bouton-principal"
+                >
+                    Me connecter
+                </button>
+
+                <p id="message-connexion" role="alert"></p>
+
+            </form>
+
+        </div>
+
+        <p class="espace-personnel">
+            Mon espace personnel
+        </p>
+
+    </div>
+
+</section>
+
+<!-- APPLICATION PRINCIPALE -->
+
+<div id="espace-application" hidden>
+
+<nav>
+    <button class="active" data-page="accueil">⌂ Accueil</button>
+    <button data-page="agenda">Agenda</button>
+    <button data-page="planning">Planning</button>
+    <button data-page="notes">Notes</button>
+    <button data-page="routines">Routines</button>
+    <button data-page="parametres">⚙ Paramètres</button>
+</nav>
+
+<main>
+
+<section id="accueil" class="page active">
+
+    <div class="date" id="date-jour"></div>
+
+    <h2>Bonjour Anne-Sophie</h2>
+
+    <div class="semaine">
+        Type de semaine à définir
+    </div>
+
+    <div class="panel">
+        <h3>Mes rendez-vous</h3>
+        <p class="placeholder">
+            Aucun rendez-vous affiché pour le moment.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Ma journée</h3>
+        <p class="placeholder">
+            Tes Post-it apparaîtront ici.
+        </p>
+    </div>
+
+</section>
+
+<section id="agenda" class="page">
+    <h2>Mon agenda</h2>
+    <div class="panel">
+        <p class="placeholder">
+            Mes rendez-vous et mes semaines à venir.
+        </p>
+    </div>
+</section>
+
+<section id="planning" class="page">
+    <h2>Mon planning</h2>
+    <div class="panel">
+        <p class="placeholder">
+            Mon organisation du lundi au dimanche.
+        </p>
+    </div>
+</section>
+
+<section id="notes" class="page">
+    <h2>Mes notes</h2>
+    <div class="panel">
+        <p class="placeholder">
+            Mes idées et mes actions à prévoir.
+        </p>
+    </div>
+</section>
+
+<section id="routines" class="page">
+    <h2>Mes routines</h2>
+    <div class="panel">
+        <p class="placeholder">
+            Mes tâches récurrentes.
+        </p>
+    </div>
+</section>
+
+<section id="parametres" class="page">
+
+    <h2>Mes paramètres</h2>
+
+    <div class="panel">
+        <h3>Personnalisation</h3>
+        <p class="placeholder">
+            Mes activités, mes couleurs et mes sauvegardes.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Mon compte</h3>
+        <p class="placeholder">
+            Gérer ma connexion personnelle.
+        </p>
+
+        <button id="bouton-deconnexion">
+            Me déconnecter
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+</div>
+
+<script>
+const boutons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll(".page");
+
+boutons.forEach(bouton => {
+    bouton.addEventListener("click", () => {
+        boutons.forEach(b => b.classList.remove("active"));
+        pages.forEach(p => p.classList.remove("active"));
+
+        bouton.classList.add("active");
+
+        document.getElementById(
+            bouton.dataset.page
+        ).classList.add("active");
+    });
+});
+
+document.getElementById("date-jour").textContent =
+    new Date().toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+// Masquer le chargement dès que la session est vérifiée
+const observateur = new MutationObserver(() => {
+    const connexionVisible =
+        !document.getElementById("espace-connexion").hidden;
+
+    const applicationVisible =
+        !document.getElementById("espace-application").hidden;
+
+    if (connexionVisible || applicationVisible) {
+        document.getElementById("chargement").hidden = true;
+    }
+});
+
+observateur.observe(
+    document.getElementById("espace-connexion"),
+    { attributes: true, attributeFilter: ["hidden"] }
+);
+
+observateur.observe(
+    document.getElementById("espace-application"),
+    { attributes: true, attributeFilter: ["hidden"] }
+);
+
+function erreurChargement() {
+    document.getElementById("chargement").textContent =
+        "Impossible de charger la connexion. Actualisez la page.";
+}
+</script>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+    onerror="erreurChargement()">
+</script>
+
+<script src="supabase.js?v=1" onerror="erreurChargement()"></script>
+
+<script src="auth.js?v=1" onerror="erreurChargement()"></script>
+<script src="accueil.js?v=1"></script>
+<script src="deplacement.js?v=1"></script>
+<script src="planning.js?v=1"></script>
+<script src="planning-actions.js?v=1"></script>
+<script src="agenda.js?v=1"></script>
+<script src="liaisons.js?v=1"></script>
+<script src="routines.js?v=4"></script>
+<script src="reserve.js?v=3"></script>
+<script src="generation-routines.js?v=2"></script>
+<script src="transformation-routines.js?v=1"></script>
+<script src="report-postits.js?v=1"></script>
+<script src="notes.js?v=4"></script>
+<script src="parametres.js?v=2"></script>
+<script src="sauvegarde.js?v=5"></script>
+<script src="compte.js?v=1"></script>
+<script src="anniversaires.js?v=3"></script>
+<script src="pause-routines.js?v=1"></script>
+</body>
+</html>

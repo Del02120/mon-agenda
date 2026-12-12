@@ -1051,10 +1051,19 @@ async function verifierAdaptationRoutines() {
 
     try {
 
-        const session = await sessionActive();
+                const session = await sessionActive();
 
         if (!session) return;
 
+        await MonAgendaSemainesTypes.charger();
+
+        const sessionApresChargement =
+            await sessionActive();
+
+        if (
+            !sessionApresChargement ||
+            sessionApresChargement.user.id !== session.user.id
+        ) return;
 
         const aujourdhui = dateLocale();
 

@@ -2711,7 +2711,7 @@ ouvrirPostit = function(tache = null) {
 
     restaurerFormulairePostitNote();
 
-    ouvrirPostitAvantNotes(tache);
+    return ouvrirPostitAvantNotes(tache);
 
 };
 
@@ -2750,9 +2750,9 @@ function creerPostitDepuisNote(note) {
 
     ouvrirPostit();
 
+if (fenetrePostit.hidden) return;
 
-    contextePostitDepuisNote = {
-
+contextePostitDepuisNote = {
         noteId: note.id
 
     };
@@ -2768,6 +2768,10 @@ function creerPostitDepuisNote(note) {
     titrePostitNote.value = note.title;
 
     activitePostitNote.value = note.category;
+
+activitePostitNote.dispatchEvent(
+    new Event("change", { bubbles: true })
+);
 
     contenuPostitNote.value = note.content || "";
 

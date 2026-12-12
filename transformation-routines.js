@@ -269,9 +269,9 @@ boutonTransformationRoutine.addEventListener(
         }
 
 
-        fermerPostit();
+                if (!ouvrirRoutine()) return;
 
-        ouvrirRoutine();
+        fermerPostit();
 
 
         contexteTransformationRoutine = {

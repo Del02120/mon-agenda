@@ -1360,7 +1360,9 @@ function construireOccurrenceRdv(
             exception?.title ?? serie.title,
 
         category:
-            exception?.category ?? serie.category,
+    exception
+        ? exception.category
+        : serie.category,
 
         location:
             exception?.location ?? serie.location,

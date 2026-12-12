@@ -790,7 +790,7 @@ function creerPostitReserve(tache) {
 
     carte.style.backgroundColor =
 
-        couleursActivites[tache.category] ||
+        MonAgendaActivites.trouver(tache.category)?.couleur ||
 
         "#DFE7EF";
 

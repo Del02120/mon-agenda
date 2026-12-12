@@ -606,8 +606,13 @@ function afficherDetailAgenda() {
         element => element.week_start === lundi
     );
 
+        const type =
+        semaine?.week_type || "À définir";
+
     document.getElementById("type-semaine-agenda")
-        .textContent = semaine?.week_type || "À définir";
+        .textContent =
+            MonAgendaSemainesTypes.trouver(type)?.nom
+            || type;
 }
 
 // Actualiser à l'ouverture de l'agenda
@@ -1644,7 +1649,10 @@ chargerAgenda = async function() {
     return;
 }
 
-await MonAgendaActivites.charger();
+await Promise.all([
+    MonAgendaActivites.charger(),
+    MonAgendaSemainesTypes.charger()
+]);
 
 if (numero !== numeroChargementAgenda) {
     return;
@@ -3411,48 +3419,54 @@ db.auth.onAuthStateChange((event, session) => {
 // MON ESSENTIEL
 // Gestion des types de semaines
 
-const typesSemaines = {
-
-    "Maison & réseaux": "house",
-
-    "Tournage": "video",
-
-    "Maison & préparation vidéo": "clipboard",
-
-    "Congés": "sun",
-
-    "Autre": "calendar",
-
-    "À définir": "help"
-};
-
-
-// Pictogrammes
-
 const pictogrammesSemaines = {
 
-    house: '<path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>',
+    "briefcase": '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4H16V7M3 13H21"/>',
 
-    video: '<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10L22 6V18L16 14"/>',
+    "graduation-cap": '<path d="M2 9L12 4L22 9L12 14Z"/><path d="M6 11V17Q12 22 18 17V11M22 9V16"/>',
 
-    clipboard: '<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11H15M9 15H15M9 19H13"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5"/>',
 
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2V8M17 2V8M3 10H21"/>',
 
-    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2V8M17 2V8M3 10H21M7 14H9M12 14H14M7 17H9"/>',
+    "house": '<path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/>',
 
-    help: '<circle cx="12" cy="12" r="10"/><path d="M9 8C9 4 16 4 16 8C16 11 12 11 12 14M12 17H12.01"/>'
+    "laptop": '<rect x="5" y="4" width="14" height="13" rx="2"/><path d="M5 17L2 21H22L19 17"/>',
+
+    "book-open": '<path d="M12 6Q7 2 3 5V20Q7 17 12 21Q17 17 21 20V5Q17 2 12 6ZM12 6V21"/>',
+
+    "dumbbell": '<path d="M7 12H17M3 8V16M7 5V19M17 5V19M21 8V16M3 12H7M17 12H21"/>',
+
+    "users": '<circle cx="9" cy="7" r="3"/><path d="M2 21V18Q2 13 9 13Q16 13 16 18V21M17 4A3 3 0 0 1 17 10M18 14Q22 15 22 20"/>',
+
+    "plane": '<path d="M12 2V22M12 7L3 15V18L12 14L21 18V15L12 7M8 21L12 19L16 21"/>',
+
+    "heart": '<path d="M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z"/>',
+
+    "coffee": '<path d="M3 8H17V15Q17 20 10 20Q3 20 3 15ZM17 9H19A3 3 0 0 1 19 15H17M2 23H20M7 2V5M12 2V5"/>',
+
+    "camera": '<rect x="2" y="6" width="20" height="15" rx="2"/><path d="M7 6L9 3H15L17 6"/><circle cx="12" cy="13" r="4"/>',
+
+    "pencil": '<path d="M4 16L16 4L20 8L8 20L3 21ZM13 7L17 11"/>',
+
+    "moon": '<path d="M21 13A9 9 0 1 1 11 3A8 8 0 0 0 21 13Z"/>',
+
+    "flower-2": '<circle cx="12" cy="12" r="3"/><path d="M10 9C2 4 12 -2 14 9C23 2 26 14 15 14C22 23 10 26 10 15C0 21 -2 9 9 10"/>',
+
+    "music": '<path d="M9 18V5L21 2V15M9 9L21 6"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/>',
+
+    "palmtree": '<path d="M12 22Q15 13 12 7M12 7Q5 0 2 8Q7 5 12 7M12 7Q19 0 22 8Q17 5 12 7M12 7Q4 7 5 15Q8 10 12 7M12 7Q20 7 19 15Q16 10 12 7"/>',
+
+    "circle-help": '<circle cx="12" cy="12" r="10"/><path d="M9 8C9 4 16 4 16 8C16 11 12 11 12 14M12 17H12.01"/>'
+
 };
 
 
-function iconeTypeSemaine(type) {
-
-    const nom =
-        typesSemaines[type] || "help";
+function pictogrammeSemaine(nom, taille = 36) {
 
     return `
-        <svg width="36"
-             height="36"
+        <svg width="${taille}"
+             height="${taille}"
              viewBox="0 0 24 24"
              fill="none"
              stroke="currentColor"
@@ -3461,12 +3475,24 @@ function iconeTypeSemaine(type) {
              stroke-linejoin="round"
              aria-hidden="true">
 
-            ${pictogrammesSemaines[nom]}
+            ${pictogrammesSemaines[nom] ||
+              pictogrammesSemaines["circle-help"]}
 
         </svg>
     `;
 }
 
+
+function iconeTypeSemaine(type) {
+
+    const semaineType =
+        MonAgendaSemainesTypes.trouver(type);
+
+    return pictogrammeSemaine(
+        semaineType?.icone || "circle-help"
+    );
+
+}
 
 // Présentation des bandeaux
 
@@ -3604,8 +3630,11 @@ function afficherBandeauSemaine(
 
     const titre = document.createElement("div");
 
-    titre.className = "titre-type-semaine";
-    titre.textContent = type;
+        titre.className = "titre-type-semaine";
+
+    titre.textContent =
+        MonAgendaSemainesTypes.trouver(type)?.nom
+        || type;
 
     contenu.append(label, titre);
 
@@ -3669,18 +3698,7 @@ fenetreTypeSemaine.innerHTML = `
             Type de semaine
         </label>
 
-        <select id="choix-type-semaine">
-
-            ${Object.keys(typesSemaines).map(
-                type =>
-                    '<option value="' +
-                    type +
-                    '">' +
-                    type +
-                    '</option>'
-            ).join("")}
-
-        </select>
+                <select id="choix-type-semaine"></select>
 
         <label for="precision-semaine">
             Précision facultative
@@ -3727,6 +3745,39 @@ let enregistrementSemaineEnCours = false;
 function ouvrirTypeSemaine(lundi) {
 
     if (enregistrementSemaineEnCours) return;
+
+    const semainesTypes =
+        MonAgendaSemainesTypes.toutes();
+
+    if (!semainesTypes) {
+
+        window.alert(
+            "Les semaines types sont en cours de chargement. Réessaie dans quelques instants."
+        );
+
+        chargerAgenda();
+
+        return;
+    }
+
+    const select = document.getElementById(
+        "choix-type-semaine"
+    );
+
+    select.replaceChildren();
+
+    semainesTypes.forEach(semaine => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = semaine.id;
+
+        option.textContent = semaine.nom;
+
+        select.appendChild(option);
+
+    });
 
     semaineEnModification = lundi;
 

@@ -742,21 +742,7 @@ fenetreRoutine.innerHTML = `
 
             </label>
 
-            <select id="routine-type-semaine">
-
-                <option>Maison & réseaux</option>
-
-                <option>Tournage</option>
-
-                <option>
-                    Maison & préparation vidéo
-                </option>
-
-                <option>Congés</option>
-
-                <option>Autre</option>
-
-            </select>
+                       <select id="routine-type-semaine"></select>
 
         </div>
 
@@ -903,7 +889,31 @@ function actualiserCouleurRoutine() {
 
 
 // Actualiser les options de fréquence
+function remplirSemainesTypesRoutine() {
 
+    const select = document.getElementById(
+        "routine-type-semaine"
+    );
+
+    const semainesTypes =
+        MonAgendaSemainesTypes.liste() || [];
+
+    select.replaceChildren();
+
+    semainesTypes.forEach(semaine => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = semaine.id;
+
+        option.textContent = semaine.nom;
+
+        select.appendChild(option);
+
+    });
+
+}
 function actualiserOptionsRoutine() {
 
     const frequence = frequenceRoutine.value;
@@ -1006,6 +1016,8 @@ function ouvrirRoutine() {
     formulaireRoutine.reset();
 
     remplirActivitesRoutine();
+
+    remplirSemainesTypesRoutine();
 
     joursRoutineSelectionnes.clear();
 
@@ -1215,7 +1227,10 @@ function descriptionFrequenceRoutine(routine) {
 
     } else if (routine.frequency === "week_type") {
 
-        description = routine.week_type || "";
+                description =
+            MonAgendaSemainesTypes.trouver(
+                routine.week_type
+            )?.nom || routine.week_type || "";
 
         description += jours
 
@@ -1419,8 +1434,13 @@ async function chargerRoutines() {
         const session = await sessionActive();
 
         if (!session) return;
-        const activitesPersonnelles =
-            await MonAgendaActivites.charger();
+                const [
+            activitesPersonnelles,
+            semainesTypesPersonnelles
+        ] = await Promise.all([
+            MonAgendaActivites.charger(),
+            MonAgendaSemainesTypes.charger()
+        ]);
 
         if (numero !== numeroChargementRoutines) return;
 
@@ -1461,13 +1481,15 @@ async function chargerRoutines() {
         const nouvellesRoutines = data || [];
 
 
-                const signature = JSON.stringify({
+                        const signature = JSON.stringify({
 
             utilisateur: session.user.id,
 
             routines: nouvellesRoutines,
 
-            activites: activitesPersonnelles
+            activites: activitesPersonnelles,
+
+            semainesTypes: semainesTypesPersonnelles
 
         });
 
@@ -2097,12 +2119,20 @@ ouvrirRoutine = function() {
         actionRoutineEnCours
     ) return;
 
-    const activites = MonAgendaActivites.liste();
+        const activites = MonAgendaActivites.liste();
 
-    if (!activites || activites.length === 0) {
+    const semainesTypes =
+        MonAgendaSemainesTypes.liste();
+
+    if (
+        !activites ||
+        activites.length === 0 ||
+        !semainesTypes ||
+        semainesTypes.length === 0
+    ) {
 
         window.alert(
-            "Les activités sont en cours de chargement. Réessaie dans quelques instants."
+            "Les activités et les semaines types sont en cours de chargement. Réessaie dans quelques instants."
         );
 
         chargerRoutines();

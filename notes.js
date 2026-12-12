@@ -665,15 +665,23 @@ const semaineNote =
 
 // REMPLIR LES ACTIVITES
 
-for (const activite of activitesRoutines) {
+function remplirActivitesNote() {
 
-    const option = document.createElement("option");
+    const activites = MonAgendaActivites.liste() || [];
 
-    option.value = activite.nom;
+    activiteNote.replaceChildren();
 
-    option.textContent = activite.nom;
+    for (const activite of activites) {
 
-    activiteNote.appendChild(option);
+        const option = document.createElement("option");
+
+        option.value = activite.id;
+
+        option.textContent = activite.nom;
+
+        activiteNote.appendChild(option);
+
+    }
 
 }
 
@@ -684,7 +692,7 @@ function actualiserCouleurNote() {
 
     activiteNote.style.background =
 
-        couleursActivites[activiteNote.value] ||
+        MonAgendaActivites.trouver(activiteNote.value)?.couleur ||
 
         "#F7F8FA";
 

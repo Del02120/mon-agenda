@@ -398,6 +398,20 @@ async function rechercherSemaineMemeType(tache) {
 
     }
 
+    await MonAgendaSemainesTypes.charger();
+
+    const sessionApresChargement =
+        await sessionActive();
+
+    if (
+        !sessionApresChargement ||
+        sessionApresChargement.user.id !== session.user.id
+    ) {
+
+        throw new Error("Le compte a changé.");
+
+    }
+
     const semaineOrigine =
 
         tache.week_start ||
@@ -473,13 +487,17 @@ async function rechercherSemaineMemeType(tache) {
     if (prochaine.error) throw prochaine.error;
 
 
+        const nomType =
+        MonAgendaSemainesTypes.trouver(type)?.nom
+        || type;
+
     return {
 
         semaine: prochaine.data?.week_start || null,
 
         message: prochaine.data
 
-            ? type + " — " +
+            ? nomType + " — " +
 
               semaineLisibleReport(
 
@@ -489,7 +507,7 @@ async function rechercherSemaineMemeType(tache) {
 
             : "Aucune prochaine semaine de type « " +
 
-              type +
+              nomType +
 
               " » n'est encore définie dans ton agenda."
 
@@ -810,23 +828,25 @@ boutonReportPostit.addEventListener(
             ajouterJoursPlanning(dateLocale(), 1);
 
 
+                const activite =
+            MonAgendaActivites.trouver(tache.category);
+
         document.getElementById(
 
             "apercu-report-postit"
 
         ).style.background =
 
-            couleursActivites[tache.category] ||
-
-            "#DFE7EF";
+            activite?.couleur || "#DFE7EF";
 
 
         document.getElementById(
 
             "activite-report-postit"
 
-        ).textContent = tache.category;
+        ).textContent =
 
+            activite?.nom || tache.category;
 
         document.getElementById(
 

@@ -197,8 +197,7 @@ styleParametres.textContent = `
         overflow-wrap: anywhere;
     }
 
-    @media (max-width: 750px) {
-    .entete-activites-parametres {
+        .entete-activites-parametres {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -227,9 +226,12 @@ styleParametres.textContent = `
         flex-shrink: 0;
     }
 
-    .bouton-ajouter-activite:hover {
+        .bouton-ajouter-activite:hover {
         background: #DCE6EF;
     }
+
+    @media (max-width: 750px) {
+
         .grille-parametres {
 
             grid-template-columns: 1fr;
@@ -393,8 +395,24 @@ pageParametres.innerHTML = `
 </div>
 
 <div id="liste-activites-parametres"></div>
-            <h4 class="sous-titre-parametres">Mes types de semaines</h4>
-            <div id="liste-semaines-parametres"></div>
+            <div class="entete-activites-parametres">
+
+    <h4 class="sous-titre-parametres">
+        Mes types de semaines
+    </h4>
+
+    <button type="button"
+            id="ajouter-semaine-parametres"
+            class="bouton-ajouter-activite">
+
+        ${iconeParametres("ajouter", 18)}
+        Ajouter
+
+    </button>
+
+</div>
+
+<div id="liste-semaines-parametres"></div>
         </section>
 
         <section class="rubrique-parametres">
@@ -572,32 +590,70 @@ function afficherSemainesParametres() {
 
     listeSemainesParametres.replaceChildren();
 
+    const semaines =
+        MonAgendaSemainesTypes.toutes();
 
-    for (const nom of Object.keys(typesSemaines)) {
+    if (!semaines) {
 
-        if (nom === "À définir") continue;
+        listeSemainesParametres.textContent =
+            "Chargement des semaines types…";
 
+        return;
+    }
+
+    for (const semaine of semaines) {
 
         const ligne = document.createElement("div");
 
         ligne.className = "ligne-semaine-parametres";
 
+        ligne.dataset.semaine = semaine.id;
+
+        const protegee =
+            semaine.id === "À définir";
 
         ligne.innerHTML = `
 
-            ${iconeTypeSemaine(nom)}
+            ${pictogrammeSemaine(semaine.icone, 24)}
 
             <span class="nom-element-parametres"></span>
 
+            ${protegee ? `
+
+                <span title="Semaine type permanente"
+                      aria-label="Semaine type permanente">
+
+                    ${iconeParametres("cadenas", 20)}
+
+                </span>
+
+            ` : `
+
+                <button type="button"
+                        class="bouton-parametres modifier-semaine"
+                        title="Modifier cette semaine type"
+                        aria-label="Modifier cette semaine type">
+
+                    ${iconeParametres("modifier", 20)}
+
+                </button>
+
+                <button type="button"
+                        class="bouton-parametres deplacer-semaine"
+                        title="Déplacer cette semaine type"
+                        aria-label="Déplacer cette semaine type">
+
+                    ${iconeParametres("deplacer", 20)}
+
+                </button>
+
+            `}
+
         `;
 
-
         ligne.querySelector(
-
             ".nom-element-parametres"
-
-        ).textContent = nom;
-
+        ).textContent = semaine.nom;
 
         listeSemainesParametres.appendChild(ligne);
 
@@ -662,28 +718,15 @@ async function chargerActivitesParametres() {
 
             listeActivitesParametres.textContent =
                 "Impossible de charger les activités.";
+
         }
     }
 }
 
 
-// ACTUALISATION DES ACTIVITES
+// CHARGEMENT DES SEMAINES TYPES PERSONNELLES
 
-window.addEventListener(
-    "mon-agenda:activites",
-    afficherActivitesParametres
-);
-
-document.querySelector('[data-page="parametres"]')
-    .addEventListener(
-        "click",
-        chargerActivitesParametres
-    );
-
-
-// CHARGEMENT DES ACTIVITES PERSONNELLES
-
-async function chargerActivitesParametres() {
+async function chargerSemainesParametres() {
 
     try {
 
@@ -691,149 +734,80 @@ async function chargerActivitesParametres() {
 
         if (!session) return;
 
-        await MonAgendaActivites.charger();
+        await MonAgendaSemainesTypes.charger();
 
     } catch (error) {
 
-        console.error("Activités paramètres :", error);
+        console.error("Semaines types paramètres :", error);
 
-        if (!MonAgendaActivites.liste()) {
+        if (!MonAgendaSemainesTypes.liste()) {
 
-            listeActivitesParametres.textContent =
-                "Impossible de charger les activités.";
+            listeSemainesParametres.textContent =
+                "Impossible de charger les semaines types.";
+
         }
     }
 }
 
 
-// ACTUALISATION DES ACTIVITES
+// ACTUALISATION DES PARAMETRES
 
 window.addEventListener(
     "mon-agenda:activites",
     afficherActivitesParametres
 );
 
-document.querySelector('[data-page="parametres"]')
-    .addEventListener(
-        "click",
-        chargerActivitesParametres
-    );
+window.addEventListener(
+    "mon-agenda:semaines-types",
+    afficherSemainesParametres
+);
 
 
-// CHARGEMENT DES ACTIVITES PERSONNELLES
+async function chargerOrganisationParametres() {
 
-async function chargerActivitesParametres() {
+    await Promise.all([
+        chargerActivitesParametres(),
+        chargerSemainesParametres()
+    ]);
 
-    try {
-
-        const session = await sessionActive();
-
-        if (!session) return;
-
-        await MonAgendaActivites.charger();
-
-    } catch (error) {
-
-        console.error("Activités paramètres :", error);
-
-        if (!MonAgendaActivites.liste()) {
-
-            listeActivitesParametres.textContent =
-                "Impossible de charger les activités.";
-        }
-    }
 }
 
 
-// ACTUALISATION DES ACTIVITES
-
-window.addEventListener(
-    "mon-agenda:activites",
-    afficherActivitesParametres
-);
-
 document.querySelector('[data-page="parametres"]')
     .addEventListener(
         "click",
-        chargerActivitesParametres
+        chargerOrganisationParametres
     );
 
 
-// CHARGEMENT DES ACTIVITES PERSONNELLES
+function actualiserOrganisationParametres() {
 
-async function chargerActivitesParametres() {
+    if (
+        document.hidden ||
+        document.getElementById("espace-application").hidden ||
+        !pageParametres.classList.contains("active")
+    ) return;
 
-    try {
+    chargerOrganisationParametres();
 
-        const session = await sessionActive();
-
-        if (!session) return;
-
-        await MonAgendaActivites.charger();
-
-    } catch (error) {
-
-        console.error("Activités paramètres :", error);
-
-        if (!MonAgendaActivites.liste()) {
-
-            listeActivitesParametres.textContent =
-                "Impossible de charger les activités.";
-        }
-    }
 }
 
 
-// ACTUALISATION DES ACTIVITES
-
 window.addEventListener(
-    "mon-agenda:activites",
-    afficherActivitesParametres
+    "focus",
+    actualiserOrganisationParametres
 );
 
-document.querySelector('[data-page="parametres"]')
-    .addEventListener(
-        "click",
-        chargerActivitesParametres
-    );
-
-// CHARGEMENT DES ACTIVITES PERSONNELLES
-
-async function chargerActivitesParametres() {
-
-    try {
-
-        const session = await sessionActive();
-
-        if (!session) return;
-
-        await MonAgendaActivites.charger();
-
-    } catch (error) {
-
-        console.error("Activités paramètres :", error);
-
-        if (!MonAgendaActivites.liste()) {
-
-            listeActivitesParametres.textContent =
-                "Impossible de charger les activités.";
-        }
-    }
-}
-
-
-// ACTUALISATION DES ACTIVITES
-
-window.addEventListener(
-    "mon-agenda:activites",
-    afficherActivitesParametres
+document.addEventListener(
+    "visibilitychange",
+    actualiserOrganisationParametres
 );
 
-document.querySelector('[data-page="parametres"]')
-    .addEventListener(
-        "click",
-        chargerActivitesParametres
-    );
+setInterval(
+    actualiserOrganisationParametres,
+    15000
+);
+
 
 // INITIALISATION
 

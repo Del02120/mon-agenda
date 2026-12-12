@@ -393,7 +393,7 @@ function afficherRubriquesRoutines() {
 
         rubrique.className = "rubrique-routines";
 
-        rubrique.dataset.activite = activite.nom;
+        rubrique.dataset.activite = activite.id || activite.nom;
 
 
         const entete =
@@ -408,9 +408,9 @@ function afficherRubriquesRoutines() {
             activite.couleur;
 
 
-        const ouverte =
+                const ouverte =
             rubriquesRoutinesOuvertes.has(
-                activite.nom
+                activite.id || activite.nom
             );
 
         entete.setAttribute(
@@ -427,11 +427,7 @@ function afficherRubriquesRoutines() {
 
             </span>
 
-            <span class="nom-activite-routines">
-
-                ${activite.nom}
-
-            </span>
+                        <span class="nom-activite-routines"></span>
 
             <span class="compteur-routines">
 
@@ -457,6 +453,10 @@ function afficherRubriquesRoutines() {
 
         `;
 
+
+                entete.querySelector(
+            ".nom-activite-routines"
+        ).textContent = activite.nom;
 
         const contenu =
             document.createElement("div");
@@ -490,16 +490,16 @@ function afficherRubriquesRoutines() {
                 String(ouvrir)
             );
 
-            if (ouvrir) {
+                        if (ouvrir) {
 
                 rubriquesRoutinesOuvertes.add(
-                    activite.nom
+                    activite.id || activite.nom
                 );
 
             } else {
 
                 rubriquesRoutinesOuvertes.delete(
-                    activite.nom
+                    activite.id || activite.nom
                 );
             }
         });

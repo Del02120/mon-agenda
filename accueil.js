@@ -232,13 +232,7 @@ fenetrePostit.innerHTML = `
 
         <label for="postit-activite">Activité</label>
 
-        <select id="postit-activite">
-            <option>Maison</option>
-            <option>SoDelange</option>
-            <option>Coachings</option>
-            <option>Administratif</option>
-            <option>Famille</option>
-            <option>Pour moi</option>
+                <select id="postit-activite" required>
         </select>
 
         <label for="postit-date">Jour</label>
@@ -323,8 +317,38 @@ function ouvrirPostit(tache = null) {
     document.getElementById("postit-titre").value =
         tache?.title || "";
 
-    document.getElementById("postit-activite").value =
-        tache?.category || "Maison";
+        const selectActivite =
+        document.getElementById("postit-activite");
+
+    const activitesPersonnelles =
+        MonAgendaActivites.liste() || [];
+
+    selectActivite.replaceChildren();
+
+    const choixVide = document.createElement("option");
+    choixVide.value = "";
+    choixVide.textContent = "Choisir une activité";
+    choixVide.disabled = true;
+
+    selectActivite.appendChild(choixVide);
+
+    activitesPersonnelles.forEach(activite => {
+        const option = document.createElement("option");
+
+        option.value = activite.id;
+        option.textContent = activite.nom;
+
+        selectActivite.appendChild(option);
+    });
+
+    selectActivite.value =
+        tache?.category
+        || activitesPersonnelles[0]?.id
+        || "";
+
+    if (selectActivite.selectedIndex === -1) {
+        selectActivite.value = "";
+    }
 
     document.getElementById("postit-date").value =
         tache?.task_date || dateLocale();

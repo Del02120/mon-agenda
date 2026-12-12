@@ -49,7 +49,75 @@ const activitesRoutines = [
 // Pictogrammes des activités
 
 const pictogrammesRoutines = {
+    users: `
+        <circle cx="9" cy="7" r="3"/>
+        <path d="M3 21V17A6 6 0 0 1 15 17V21"/>
+        <path d="M16 4A3 3 0 0 1 16 10"/>
+        <path d="M18 13Q22 14 22 21"/>
+    `,
 
+    "flower-2": `
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M10 9C3 1 17 1 14 9"/>
+        <path d="M15 10C23 3 23 17 15 14"/>
+        <path d="M14 15C21 23 7 23 10 15"/>
+        <path d="M9 14C1 21 1 7 9 10"/>
+    `,
+
+    "graduation-cap": `
+        <path d="M2 9L12 4L22 9L12 14Z"/>
+        <path d="M6 11V17Q12 22 18 17V11"/>
+        <path d="M22 9V17"/>
+    `,
+
+    "book-open": `
+        <path d="M12 5Q7 2 2 5V20Q7 17 12 20"/>
+        <path d="M12 5Q17 2 22 5V20Q17 17 12 20Z"/>
+    `,
+
+    briefcase: `
+        <rect x="3" y="7" width="18" height="14" rx="2"/>
+        <path d="M8 7V3H16V7M3 13H21"/>
+    `,
+
+    pencil: `
+        <path d="M4 16L16 4L20 8L8 20L3 21Z"/>
+        <path d="M13 7L17 11"/>
+    `,
+
+    music: `
+        <path d="M9 18V5L21 2V15M9 9L21 6"/>
+        <ellipse cx="6" cy="18" rx="3" ry="3"/>
+        <ellipse cx="18" cy="15" rx="3" ry="3"/>
+    `,
+
+    "shopping-cart": `
+        <path d="M2 3H5L8 16H19L22 7H6"/>
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="19" cy="21" r="1"/>
+    `,
+
+    coffee: `
+        <path d="M3 8H17V15Q17 20 10 20Q3 20 3 15Z"/>
+        <path d="M17 9H19A3 3 0 0 1 19 15H17"/>
+        <path d="M7 2V5M12 2V5M2 23H21"/>
+    `,
+
+    plane: `
+        <path d="M22 2L15 22L11 13L2 9Z"/>
+        <path d="M11 13L22 2"/>
+    `,
+
+    laptop: `
+        <rect x="4" y="3" width="16" height="13" rx="1"/>
+        <path d="M4 16L1 21H23L20 16Z"/>
+    `,
+
+    wallet: `
+        <rect x="2" y="5" width="20" height="15" rx="2"/>
+        <path d="M22 10H15V15H22"/>
+        <circle cx="17" cy="12.5" r=".5"/>
+    `,
     house: `
         <path d="M3 10L12 3L21 10"/>
         <path d="M5 9V21H19V9"/>

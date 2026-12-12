@@ -198,7 +198,38 @@ styleParametres.textContent = `
     }
 
     @media (max-width: 750px) {
+    .entete-activites-parametres {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 20px 0 10px;
+    }
 
+    .entete-activites-parametres
+    .sous-titre-parametres {
+        margin: 0;
+    }
+
+    .bouton-ajouter-activite {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: none;
+        background: #EAF0F5;
+        color: #42566B;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .bouton-ajouter-activite:hover {
+        background: #DCE6EF;
+    }
         .grille-parametres {
 
             grid-template-columns: 1fr;
@@ -333,7 +364,7 @@ pageParametres.innerHTML = `
 
         <h2>Mes paramètres</h2>
 
-        <p>Mon essentiel — Mon quotidien, à mon rythme</p>
+        <p>Mon agenda - Une organisation à mon image</p>
 
     </div>
 
@@ -344,8 +375,24 @@ pageParametres.innerHTML = `
                 ${iconeParametres("palette", 24)}
                 <h3>Mon organisation</h3>
             </div>
-            <h4 class="sous-titre-parametres">Mes activités</h4>
-            <div id="liste-activites-parametres"></div>
+            <div class="entete-activites-parametres">
+
+    <h4 class="sous-titre-parametres">
+        Mes activités
+    </h4>
+
+    <button type="button"
+            id="ajouter-activite-parametres"
+            class="bouton-ajouter-activite">
+
+        ${iconeParametres("ajouter", 18)}
+        Ajouter
+
+    </button>
+
+</div>
+
+<div id="liste-activites-parametres"></div>
             <h4 class="sous-titre-parametres">Mes types de semaines</h4>
             <div id="liste-semaines-parametres"></div>
         </section>
@@ -458,21 +505,25 @@ function afficherActivitesParametres() {
 
     listeActivitesParametres.replaceChildren();
 
+    const activites = MonAgendaActivites.liste();
 
-    for (const activite of activitesRoutines) {
+    if (!activites) {
+
+        listeActivitesParametres.textContent =
+            "Chargement des activités…";
+
+        return;
+    }
+
+    for (const activite of activites) {
 
         const ligne = document.createElement("div");
 
         ligne.className = "ligne-activite-parametres";
 
-        ligne.style.background =
+        ligne.dataset.activite = activite.id;
 
-            couleursActivites[activite.nom] ||
-
-            activite.couleur ||
-
-            "#DFE7EF";
-
+        ligne.style.background = activite.couleur;
 
         ligne.innerHTML = `
 
@@ -480,22 +531,33 @@ function afficherActivitesParametres() {
 
             <span class="nom-element-parametres"></span>
 
+            <button type="button"
+                    class="bouton-parametres modifier-activite"
+                    title="Modifier cette activité"
+                    aria-label="Modifier cette activité">
+
+                ${iconeParametres("modifier", 20)}
+
+            </button>
+
+            <button type="button"
+                    class="bouton-parametres deplacer-activite"
+                    title="Déplacer cette activité"
+                    aria-label="Déplacer cette activité">
+
+                ${iconeParametres("deplacer", 20)}
+
+            </button>
+
         `;
 
-
         ligne.querySelector(
-
             ".nom-element-parametres"
-
         ).textContent = activite.nom;
 
-
         listeActivitesParametres.appendChild(ligne);
-
     }
-
 }
-
 
 // AFFICHAGE DES TYPES DE SEMAINES
 
@@ -579,27 +641,199 @@ db.auth.onAuthStateChange((event, session) => {
 });
 
 
-// BOUTONS PROVISOIRES
-// Activation progressive aux prochaines etapes
 
-pageParametres.querySelectorAll("button")
+// CHARGEMENT DES ACTIVITES PERSONNELLES
 
-    .forEach(bouton => {
+async function chargerActivitesParametres() {
 
-        bouton.addEventListener("click", () => {
+    try {
 
-            window.alert(
+        const session = await sessionActive();
 
-                "Cette fonctionnalité sera activée " +
+        if (!session) return;
 
-                "lors d'une prochaine étape."
+        await MonAgendaActivites.charger();
 
-            );
+    } catch (error) {
 
-        });
+        console.error("Activités paramètres :", error);
 
-    });
+        if (!MonAgendaActivites.liste()) {
 
+            listeActivitesParametres.textContent =
+                "Impossible de charger les activités.";
+        }
+    }
+}
+
+
+// ACTUALISATION DES ACTIVITES
+
+window.addEventListener(
+    "mon-agenda:activites",
+    afficherActivitesParametres
+);
+
+document.querySelector('[data-page="parametres"]')
+    .addEventListener(
+        "click",
+        chargerActivitesParametres
+    );
+
+
+// CHARGEMENT DES ACTIVITES PERSONNELLES
+
+async function chargerActivitesParametres() {
+
+    try {
+
+        const session = await sessionActive();
+
+        if (!session) return;
+
+        await MonAgendaActivites.charger();
+
+    } catch (error) {
+
+        console.error("Activités paramètres :", error);
+
+        if (!MonAgendaActivites.liste()) {
+
+            listeActivitesParametres.textContent =
+                "Impossible de charger les activités.";
+        }
+    }
+}
+
+
+// ACTUALISATION DES ACTIVITES
+
+window.addEventListener(
+    "mon-agenda:activites",
+    afficherActivitesParametres
+);
+
+document.querySelector('[data-page="parametres"]')
+    .addEventListener(
+        "click",
+        chargerActivitesParametres
+    );
+
+
+// CHARGEMENT DES ACTIVITES PERSONNELLES
+
+async function chargerActivitesParametres() {
+
+    try {
+
+        const session = await sessionActive();
+
+        if (!session) return;
+
+        await MonAgendaActivites.charger();
+
+    } catch (error) {
+
+        console.error("Activités paramètres :", error);
+
+        if (!MonAgendaActivites.liste()) {
+
+            listeActivitesParametres.textContent =
+                "Impossible de charger les activités.";
+        }
+    }
+}
+
+
+// ACTUALISATION DES ACTIVITES
+
+window.addEventListener(
+    "mon-agenda:activites",
+    afficherActivitesParametres
+);
+
+document.querySelector('[data-page="parametres"]')
+    .addEventListener(
+        "click",
+        chargerActivitesParametres
+    );
+
+
+// CHARGEMENT DES ACTIVITES PERSONNELLES
+
+async function chargerActivitesParametres() {
+
+    try {
+
+        const session = await sessionActive();
+
+        if (!session) return;
+
+        await MonAgendaActivites.charger();
+
+    } catch (error) {
+
+        console.error("Activités paramètres :", error);
+
+        if (!MonAgendaActivites.liste()) {
+
+            listeActivitesParametres.textContent =
+                "Impossible de charger les activités.";
+        }
+    }
+}
+
+
+// ACTUALISATION DES ACTIVITES
+
+window.addEventListener(
+    "mon-agenda:activites",
+    afficherActivitesParametres
+);
+
+document.querySelector('[data-page="parametres"]')
+    .addEventListener(
+        "click",
+        chargerActivitesParametres
+    );
+
+// CHARGEMENT DES ACTIVITES PERSONNELLES
+
+async function chargerActivitesParametres() {
+
+    try {
+
+        const session = await sessionActive();
+
+        if (!session) return;
+
+        await MonAgendaActivites.charger();
+
+    } catch (error) {
+
+        console.error("Activités paramètres :", error);
+
+        if (!MonAgendaActivites.liste()) {
+
+            listeActivitesParametres.textContent =
+                "Impossible de charger les activités.";
+        }
+    }
+}
+
+
+// ACTUALISATION DES ACTIVITES
+
+window.addEventListener(
+    "mon-agenda:activites",
+    afficherActivitesParametres
+);
+
+document.querySelector('[data-page="parametres"]')
+    .addEventListener(
+        "click",
+        chargerActivitesParametres
+    );
 
 // INITIALISATION
 

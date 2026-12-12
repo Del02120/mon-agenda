@@ -1163,7 +1163,12 @@ async function chargerNotes() {
 
         const session = await sessionActive();
 
-        if (!session) return;
+if (!session) return;
+
+const activitesPersonnelles =
+    await MonAgendaActivites.charger();
+
+if (numero !== numeroChargementNotes) return;
 
 
         const { data, error } = await db
@@ -1211,7 +1216,15 @@ async function chargerNotes() {
 
         const nouvellesNotes = data || [];
 
-        const signature = JSON.stringify(nouvellesNotes);
+const signature = JSON.stringify({
+
+    utilisateur: session.user.id,
+
+    notes: nouvellesNotes,
+
+    activites: activitesPersonnelles
+
+});
 
 
         messageNotes.hidden = true;

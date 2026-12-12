@@ -261,8 +261,13 @@ async function chargerPlanning() {
             !session ||
             numero !== numeroChargementPlanning
         ) return;
-        const activitesPersonnelles =
-            await MonAgendaActivites.charger();
+                const [
+            activitesPersonnelles,
+            semainesTypesPersonnelles
+        ] = await Promise.all([
+            MonAgendaActivites.charger(),
+            MonAgendaSemainesTypes.charger()
+        ]);
 
         if (
             numero !== numeroChargementPlanning ||
@@ -405,22 +410,64 @@ async function chargerPlanning() {
                 precisionActuelle !== precision
             ) {
 
+                        // Actualiser le type de semaine
+
+        const bandeau = document.getElementById(
+            "type-semaine-planning"
+        );
+
+        const type =
+            semaine?.week_type || "À définir";
+
+        const semaineType =
+            MonAgendaSemainesTypes.trouver(type);
+
+        const nom =
+            semaineType?.nom || type;
+
+        const precision =
+            semaine?.notes || "";
+
+        const signatureBandeau = JSON.stringify({
+            utilisateur: session.user.id,
+            lundi,
+            type,
+            precision,
+            semainesTypes: semainesTypesPersonnelles
+        });
+
+        if (
+            typeof afficherBandeauSemaine === "function"
+        ) {
+
+            if (
+                bandeau.dataset.signature !==
+                    signatureBandeau ||
+                !bandeau.querySelector(
+                    ".titre-type-semaine"
+                )
+            ) {
+
                 afficherBandeauSemaine(
                     bandeau,
                     semaine
                 );
+
+                bandeau.dataset.signature =
+                    signatureBandeau;
+
             }
 
         } else {
 
-            const type =
-                semaine?.week_type ||
-                "Type de semaine à définir";
+            if (bandeau.textContent !== nom) {
 
-            if (bandeau.textContent !== type) {
+                bandeau.textContent = nom;
 
-                bandeau.textContent = type;
             }
+
+            delete bandeau.dataset.signature;
+
         }
 
         if (message.textContent) {

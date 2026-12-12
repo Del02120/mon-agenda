@@ -699,19 +699,7 @@ fenetreRoutine.innerHTML = `
 
         </label>
 
-        <select id="routine-activite">
-
-            ${activitesRoutines.map(activite => `
-
-                <option value="${activite.nom}">
-
-                    ${activite.nom}
-
-                </option>
-
-            `).join("")}
-
-        </select>
+               <select id="routine-activite" required></select>
 
         <div id="couleur-routine"
              class="couleur-routine"></div>
@@ -879,14 +867,33 @@ const joursRoutineSelectionnes = new Set();
 
 
 // Actualiser la couleur de l'activité
+function remplirActivitesRoutine() {
 
+    const activites =
+        MonAgendaActivites.liste() || [];
+
+    activiteRoutine.replaceChildren();
+
+    activites.forEach(activite => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = activite.id;
+
+        option.textContent = activite.nom;
+
+        activiteRoutine.appendChild(option);
+
+    });
+
+}
 function actualiserCouleurRoutine() {
 
-    const activite = activitesRoutines.find(
-
-        a => a.nom === activiteRoutine.value
-
-    );
+    const activite =
+        MonAgendaActivites.trouver(
+            activiteRoutine.value
+        );
 
     document.getElementById(
         "couleur-routine"
@@ -997,6 +1004,8 @@ frequenceRoutine.addEventListener(
 function ouvrirRoutine() {
 
     formulaireRoutine.reset();
+
+    remplirActivitesRoutine();
 
     joursRoutineSelectionnes.clear();
 
@@ -2088,9 +2097,24 @@ ouvrirRoutine = function() {
         actionRoutineEnCours
     ) return;
 
+    const activites = MonAgendaActivites.liste();
+
+    if (!activites || activites.length === 0) {
+
+        window.alert(
+            "Les activités sont en cours de chargement. Réessaie dans quelques instants."
+        );
+
+        chargerRoutines();
+
+        return false;
+    }
+
     routineEnModification = null;
 
     ouvrirRoutineAvantModification();
+
+    return true;
 };
 
 
@@ -2115,7 +2139,7 @@ function modifierRoutine(routine) {
     ) return;
 
 
-    ouvrirRoutine();
+        if (!ouvrirRoutine()) return;
 
     routineEnModification = routine;
 

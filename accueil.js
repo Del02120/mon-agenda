@@ -368,6 +368,10 @@ async function chargerAccueil() {
             return;
         }
 
+                await MonAgendaActivites.charger();
+
+        if (numero !== chargementAccueil) return;
+
         const { data, error } = await db
             .from("tasks")
             .select("*")
@@ -415,8 +419,8 @@ function afficherPostit() {
 
         carte.className = "postit";
 
-        carte.style.background =
-            couleursActivites[tache.category]
+                carte.style.background =
+            MonAgendaActivites.trouver(tache.category)?.couleur
             || "#DFE7EF";
 
         const texte = document.createElement("div");

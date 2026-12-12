@@ -50,8 +50,10 @@ async function actualiserSemaineAccueil() {
 
     try {
 
-        const semaine =
-            await recupererTypeSemaine(lundi);
+                const [, semaine] = await Promise.all([
+            MonAgendaSemainesTypes.charger(),
+            recupererTypeSemaine(lundi)
+        ]);
 
         if (numero !== numeroTypeAccueil) return;
 
@@ -88,8 +90,10 @@ async function actualiserSemainePlanning() {
 
     try {
 
-        const semaine =
-            await recupererTypeSemaine(lundi);
+                const [, semaine] = await Promise.all([
+            MonAgendaSemainesTypes.charger(),
+            recupererTypeSemaine(lundi)
+        ]);
 
         if (
             numero !== numeroTypePlanning ||
@@ -304,12 +308,51 @@ afficherBandeauSemaine = function (
     const type =
         semaine?.week_type || "À définir";
 
+    const semaineType =
+        MonAgendaSemainesTypes.trouver(type);
+
     const precision =
         semaine?.notes || "";
 
-    const titreActuel = conteneur.querySelector(
-        ".titre-type-semaine"
-    )?.textContent;
+    const signature = JSON.stringify({
+
+        type,
+
+        nom: semaineType?.nom || type,
+
+        icone: semaineType?.icone || "",
+
+        precision
+
+    });
+
+    if (
+        !action &&
+        conteneur.dataset.signatureTypeSemaine ===
+            signature &&
+        conteneur.querySelector(
+            ".titre-type-semaine"
+        )
+    ) return;
+
+    afficherBandeauAvantStabilisation(
+        conteneur,
+        semaine,
+        action
+    );
+
+    if (action) {
+
+        delete conteneur.dataset.signatureTypeSemaine;
+
+    } else {
+
+        conteneur.dataset.signatureTypeSemaine =
+            signature;
+
+    }
+
+};
 
     const precisionActuelle = conteneur.querySelector(
         ".precision-type-semaine"

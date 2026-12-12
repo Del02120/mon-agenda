@@ -838,14 +838,8 @@ fenetreRdv.innerHTML = `
         <label for="rdv-activite">Activité</label>
 
         <select id="rdv-activite">
-            <option value="">Non précisée</option>
-            <option>Maison</option>
-            <option>SoDelange</option>
-            <option>Coachings</option>
-            <option>Administratif</option>
-            <option>Famille</option>
-            <option>Pour moi</option>
-        </select>
+    <option value="">Non précisée</option>
+</select>
 
         <div class="bloc-recurrence-rdv">
 
@@ -966,6 +960,35 @@ const dateFinRdv =
     document.getElementById("rdv-date-fin");
 
 let enregistrementRdvEnCours = false;
+function remplirActivitesRdv() {
+
+    const select =
+        document.getElementById("rdv-activite");
+
+    const activites =
+        MonAgendaActivites.liste() || [];
+
+    select.replaceChildren();
+
+    const optionVide =
+        document.createElement("option");
+
+    optionVide.value = "";
+    optionVide.textContent = "Non précisée";
+
+    select.appendChild(optionVide);
+
+    for (const activite of activites) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = activite.id;
+        option.textContent = activite.nom;
+
+        select.appendChild(option);
+    }
+}
 
 
 // Afficher les options de récurrence

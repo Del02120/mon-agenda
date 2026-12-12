@@ -16,7 +16,7 @@ styleParametres.textContent = `
     .sous-titre-parametres {
         font-size: 14px;
         font-weight: 500;
-        color: #89796B;
+        color: #5D7388;
         margin: 20px 0 10px;
     }
     .ligne-semaine-parametres svg,
@@ -28,7 +28,7 @@ styleParametres.textContent = `
     .entete-parametres {
 
         margin-bottom: 24px;
-        color: #65564A;
+        color: #42566B;
     }
 
     .entete-parametres h2 {
@@ -38,7 +38,7 @@ styleParametres.textContent = `
 
     .entete-parametres p {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
     }
 
@@ -53,7 +53,7 @@ styleParametres.textContent = `
     .rubrique-parametres {
 
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 14px;
         padding: 18px;
         min-width: 0;
@@ -65,7 +65,7 @@ styleParametres.textContent = `
         align-items: center;
         gap: 10px;
         margin-bottom: 18px;
-        color: #65564A;
+        color: #42566B;
     }
 
     .titre-rubrique-parametres h3 {
@@ -91,7 +91,7 @@ styleParametres.textContent = `
 
     .ligne-activite-parametres {
 
-        color: #65564A;
+        color: #42566B;
     }
 
     .ligne-semaine-parametres {
@@ -142,9 +142,9 @@ styleParametres.textContent = `
         width: 100%;
         padding: 16px 0;
         border: none;
-        border-bottom: 1px solid #E8DED0;
+        border-bottom: 1px solid #DFE7EF;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         font-family: inherit;
         font-size: 14px;
         text-align: left;
@@ -163,7 +163,7 @@ styleParametres.textContent = `
 
     .action-parametres small {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
     }
 
@@ -171,16 +171,16 @@ styleParametres.textContent = `
 
         font-size: 12px;
         line-height: 1.6;
-        color: #89796B;
+        color: #5D7388;
         margin: 12px 0 0;
     }
 
     .identite-parametres {
 
-        background: #FAF8F3;
+        background: #F7F8FA;
         border-radius: 9px;
         padding: 15px;
-        color: #65564A;
+        color: #42566B;
         margin-bottom: 8px;
     }
 
@@ -193,7 +193,7 @@ styleParametres.textContent = `
 
     .identite-parametres small {
 
-        color: #89796B;
+        color: #5D7388;
         overflow-wrap: anywhere;
     }
 
@@ -471,7 +471,7 @@ function afficherActivitesParametres() {
 
             activite.couleur ||
 
-            "#E8DED0";
+            "#DFE7EF";
 
 
         ligne.innerHTML = `

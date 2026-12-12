@@ -47,7 +47,7 @@ styleAccueil.textContent = `
         border-radius: 50%;
         width: 36px;
         height: 36px;
-        background: #65564A;
+        background: #42566B;
         color: white;
         font-size: 24px;
         cursor: pointer;
@@ -85,7 +85,7 @@ styleAccueil.textContent = `
     .postit-action {
         background: transparent;
         border: none;
-        color: #65564A;
+        color: #42566B;
         font-size: 18px;
         cursor: pointer;
         padding: 5px;
@@ -104,7 +104,7 @@ styleAccueil.textContent = `
     }
 
     .formulaire-postit {
-        background: #FAF8F3;
+        background: #F7F8FA;
         border-radius: 18px;
         padding: 25px;
         width: 100%;
@@ -123,10 +123,10 @@ styleAccueil.textContent = `
     .formulaire-postit textarea {
         width: 100%;
         padding: 12px;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
         background: white;
-        color: #65564A;
+        color: #42566B;
         font: inherit;
         font-size: 16px;
         margin-bottom: 18px;
@@ -151,12 +151,12 @@ styleAccueil.textContent = `
     }
 
     .annuler-postit {
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
     }
 
     .enregistrer-postit {
-        background: #65564A;
+        background: #42566B;
         color: white;
     }
 
@@ -417,7 +417,7 @@ function afficherPostit() {
 
         carte.style.background =
             couleursActivites[tache.category]
-            || "#E8DED0";
+            || "#DFE7EF";
 
         const texte = document.createElement("div");
         texte.className = "postit-texte";

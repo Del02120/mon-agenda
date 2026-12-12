@@ -11,7 +11,7 @@
     style.textContent = `
         #formulaire-profil {
             padding: 16px 0;
-            border-bottom: 1px solid #E8DED0;
+            border-bottom: 1px solid #DFE7EF;
         }
 
         #prenom-profil {
@@ -23,7 +23,7 @@
             border: none;
             border-radius: 9px;
             padding: 12px;
-            background: #B4A293;
+            background: #7894AE;
             color: white;
             font-size: 14px;
             cursor: pointer;
@@ -215,7 +215,7 @@
         occupe = true;
         actualiserBouton();
 
-        message.style.color = "#89796B";
+        message.style.color = "#5D7388";
         message.textContent = "Enregistrement…";
 
         try {

@@ -65,7 +65,7 @@ messageGenerationRoutines.setAttribute(
 messageGenerationRoutines.style.cssText = `
 
     background: #F7E5D8;
-    color: #65564A;
+    color: #42566B;
     border-radius: 8px;
     padding: 10px 14px;
     margin-bottom: 12px;
@@ -456,8 +456,8 @@ styleAdaptationRoutines.textContent = `
 
     .contenu-adaptation-routines {
 
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         border-radius: 16px;
         padding: 24px;
         width: 100%;
@@ -475,7 +475,7 @@ styleAdaptationRoutines.textContent = `
 
     .periode-adaptation-routines {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         margin-bottom: 20px;
     }
@@ -484,7 +484,7 @@ styleAdaptationRoutines.textContent = `
 
         text-align: center;
         font-size: 24px;
-        color: #89796B;
+        color: #5D7388;
         margin: 8px 0;
     }
 
@@ -521,14 +521,14 @@ styleAdaptationRoutines.textContent = `
 
     .adapter-routines {
 
-        background: #65564A;
+        background: #42566B;
         color: white;
     }
 
     .conserver-routines {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
     }
 
     .actions-adaptation-routines button:disabled {

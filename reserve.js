@@ -12,8 +12,8 @@ styleReserve.textContent = `
 
     .reserve-planning {
 
-        background: #F0EAE1;
-        border: 1px solid #D5C7B8;
+        background: #EAF0F5;
+        border: 1px solid #B7C8D8;
         border-radius: 12px;
         padding: 14px;
         margin: 0 0 18px;
@@ -31,7 +31,7 @@ styleReserve.textContent = `
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #65564A;
+        color: #42566B;
         font-size: 16px;
         font-weight: 500;
     }
@@ -39,7 +39,7 @@ styleReserve.textContent = `
     .compteur-reserve {
 
         font-size: 12px;
-        color: #89796B;
+        color: #5D7388;
         white-space: nowrap;
     }
 
@@ -62,13 +62,13 @@ styleReserve.textContent = `
         border-radius: 8px;
         padding: 5px;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         cursor: pointer;
     }
 
     .bouton-reserve:hover {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .bouton-reserve:disabled {
@@ -112,9 +112,9 @@ styleReserve.textContent = `
         min-height: 65px;
         margin: 0;
         padding: 10px;
-        border: 1px dashed #D5C7B8;
+        border: 1px dashed #B7C8D8;
         border-radius: 8px;
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         text-align: center;
         line-height: 1.5;
@@ -123,7 +123,7 @@ styleReserve.textContent = `
     .message-reserve {
 
         font-size: 13px;
-        color: #89796B;
+        color: #5D7388;
     }
 
     .message-reserve:empty {
@@ -138,7 +138,7 @@ styleReserve.textContent = `
         gap: 5px;
         padding: 10px;
         border-radius: 7px;
-        color: #65564A;
+        color: #42566B;
         font-size: 14px;
         overflow-wrap: anywhere;
         min-width: 0;
@@ -454,8 +454,8 @@ styleGestionReserve.textContent = `
 
     .destination-formulaire-reserve {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         border-radius: 9px;
         padding: 12px;
         margin-bottom: 18px;
@@ -472,7 +472,7 @@ styleGestionReserve.textContent = `
     .precision-formulaire-reserve {
 
         font-size: 12px;
-        color: #89796B;
+        color: #5D7388;
     }
 
     .titre-postit-reserve {
@@ -792,7 +792,7 @@ function creerPostitReserve(tache) {
 
         couleursActivites[tache.category] ||
 
-        "#E8DED0";
+        "#DFE7EF";
 
 
     const titre =
@@ -1572,25 +1572,25 @@ styleGlisserReserve.textContent = `
 
     .destination-glisser-reserve {
 
-        outline: 2px dashed #B4A293;
+        outline: 2px dashed #7894AE;
         outline-offset: -2px;
-        background-color: #F7F1E8 !important;
+        background-color: #EDF2F6 !important;
     }
 
     .insertion-reserve-avant {
 
-        box-shadow: 0 -3px 0 #65564A;
+        box-shadow: 0 -3px 0 #42566B;
     }
 
     .insertion-reserve-apres {
 
-        box-shadow: 0 3px 0 #65564A;
+        box-shadow: 0 3px 0 #42566B;
     }
 
     .heure-postit-reserve {
 
         font-size: 11px;
-        color: #89796B;
+        color: #5D7388;
     }
 
 `;

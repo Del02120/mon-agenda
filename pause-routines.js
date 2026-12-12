@@ -18,15 +18,15 @@
             gap: 12px;
             padding: 14px;
             margin-bottom: 12px;
-            border: 1px solid #E8DED0;
+            border: 1px solid #DFE7EF;
             border-radius: 10px;
             background: white;
             cursor: pointer;
         }
 
         .choix-pause-routine:has(input:checked) {
-            background: #F0E8DE;
-            border-color: #B4A293;
+            background: #E5ECF3;
+            border-color: #7894AE;
         }
 
         .choix-pause-routine input {
@@ -34,7 +34,7 @@
             height: 18px;
             margin: 2px 0 0;
             flex-shrink: 0;
-            accent-color: #65564A;
+            accent-color: #42566B;
         }
 
         .choix-pause-routine strong {
@@ -46,7 +46,7 @@
         .choix-pause-routine small {
             display: block;
             margin-top: 6px;
-            color: #89796B;
+            color: #5D7388;
             line-height: 1.5;
         }
 
@@ -66,12 +66,12 @@
         }
 
         #annuler-pause-routine {
-            background: #E8DED0;
-            color: #65564A;
+            background: #DFE7EF;
+            color: #42566B;
         }
 
         #valider-pause-routine {
-            background: #65564A;
+            background: #42566B;
             color: white;
         }
 
@@ -152,7 +152,7 @@
 
                 </label>
 
-                <p style="font-size:13px;color:#89796B">
+                <p style="font-size:13px;color:#5D7388">
                     Les Post-it passés et les autres
                     routines seront conservés.
                 </p>
@@ -168,7 +168,7 @@
                     selon les paramètres de la routine.
                 </p>
 
-                <p style="font-size:13px;color:#89796B">
+                <p style="font-size:13px;color:#5D7388">
                     Les jours passés ne seront pas
                     rattrapés. Les Post-it terminés
                     ou supprimés manuellement
@@ -337,7 +337,7 @@
             radio.disabled = true;
         });
 
-        message.style.color = "#89796B";
+        message.style.color = "#5D7388";
         message.textContent = "Actualisation…";
 
         let operationReussie = false;

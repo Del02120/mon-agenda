@@ -62,8 +62,8 @@
             max-height: 85dvh;
             overflow-y: auto;
             padding: 22px;
-            background: #FAF8F3;
-            color: #65564A;
+            background: #F7F8FA;
+            color: #42566B;
             border-radius: 18px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.15);
         }
@@ -76,7 +76,7 @@
         .fermer-anniversaires {
             border: none;
             background: transparent;
-            color: #65564A;
+            color: #42566B;
             font-size: 26px;
             cursor: pointer;
         }
@@ -86,7 +86,7 @@
             padding: 12px;
             border: none;
             border-radius: 9px;
-            background: #65564A;
+            background: #42566B;
             color: white;
             font-size: 15px;
             cursor: pointer;
@@ -101,10 +101,10 @@
         .contenu-anniversaires select {
             width: 100%;
             padding: 12px;
-            border: 1px solid #E8DED0;
+            border: 1px solid #DFE7EF;
             border-radius: 9px;
             background: white;
-            color: #65564A;
+            color: #42566B;
             font-size: 16px;
             margin-bottom: 18px;
         }
@@ -422,7 +422,7 @@
         const b = document.createElement("button");
         b.type = "button"; b.textContent = symbole;
         b.title = label; b.setAttribute("aria-label", label);
-        b.style.cssText = "border:0;background:transparent;color:#65564A;font-size:19px;min-width:36px;min-height:36px;cursor:pointer";
+        b.style.cssText = "border:0;background:transparent;color:#42566B;font-size:19px;min-width:36px;min-height:36px;cursor:pointer";
         b.disabled = occupe || !pret;
         b.addEventListener("click", fn); return b;
     }

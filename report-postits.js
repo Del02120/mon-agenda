@@ -22,10 +22,10 @@ styleReportPostit.textContent = `
         width: 100%;
         padding: 12px;
         margin: 0 0 12px;
-        border: 1px solid #B4A293;
+        border: 1px solid #7894AE;
         border-radius: 9px;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         font-family: inherit;
         font-size: 14px;
         cursor: pointer;
@@ -34,7 +34,7 @@ styleReportPostit.textContent = `
 
     .bouton-report-postit:hover {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .fenetre-report-postit {
@@ -48,7 +48,7 @@ styleReportPostit.textContent = `
         border-radius: 9px;
         margin-bottom: 20px;
         overflow-wrap: anywhere;
-        color: #65564A;
+        color: #42566B;
     }
 
     .activite-report-postit {
@@ -73,14 +73,14 @@ styleReportPostit.textContent = `
         margin-bottom: 5px;
         border-radius: 8px;
         font-size: 14px;
-        color: #65564A;
+        color: #42566B;
         cursor: pointer;
         line-height: 1.5;
     }
 
     .choix-report-postit:has(input:checked) {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .choix-report-postit input {
@@ -89,16 +89,16 @@ styleReportPostit.textContent = `
         height: 17px;
         margin: 0;
         flex-shrink: 0;
-        accent-color: #65564A;
+        accent-color: #42566B;
     }
 
     .precision-report-postit {
 
-        background: #F0EAE1;
+        background: #EAF0F5;
         border-radius: 8px;
         padding: 12px;
         margin: 12px 0;
-        color: #65564A;
+        color: #42566B;
         font-size: 13px;
         line-height: 1.6;
     }
@@ -199,7 +199,7 @@ fenetreReportPostit.innerHTML = `
 
         </div>
 
-        <p style="font-size:14px;color:#65564A">
+        <p style="font-size:14px;color:#42566B">
 
             Quand souhaites-tu reporter cette tâche ?
 
@@ -818,7 +818,7 @@ boutonReportPostit.addEventListener(
 
             couleursActivites[tache.category] ||
 
-            "#E8DED0";
+            "#DFE7EF";
 
 
         document.getElementById(

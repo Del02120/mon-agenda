@@ -14,8 +14,8 @@ stylePlanning.textContent = `
     }
 
     .navigation-planning button {
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         border: none;
         border-radius: 9px;
         padding: 10px 15px;
@@ -33,15 +33,15 @@ stylePlanning.textContent = `
         display: block;
         margin: 0 auto 20px;
         background: transparent;
-        border: 1px solid #B4A293;
-        color: #65564A;
+        border: 1px solid #7894AE;
+        color: #42566B;
         padding: 8px 15px;
         border-radius: 8px;
         cursor: pointer;
     }
 
     .type-semaine-planning {
-        background: #E8DED0;
+        background: #DFE7EF;
         padding: 12px;
         border-radius: 10px;
         text-align: center;
@@ -62,14 +62,14 @@ stylePlanning.textContent = `
 
     .colonne-planning {
         background: #FFFFFF;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 10px;
         min-height: 350px;
         padding: 7px;
     }
 
     .entete-jour-planning {
-        background: #E8DED0;
+        background: #DFE7EF;
         border-radius: 7px;
         padding: 10px 5px;
         text-align: center;
@@ -77,7 +77,7 @@ stylePlanning.textContent = `
     }
 
     .jour-actuel .entete-jour-planning {
-        background: #B4A293;
+        background: #7894AE;
         color: white;
     }
 
@@ -116,10 +116,10 @@ stylePlanning.textContent = `
     .ajout-planning {
         display: block;
         width: 100%;
-        border: 1px dashed #D8C8B7;
+        border: 1px dashed #B7C8D8;
         border-radius: 7px;
         background: transparent;
-        color: #89796B;
+        color: #5D7388;
         font-size: 21px;
         padding: 5px;
         margin-top: 10px;
@@ -483,7 +483,7 @@ function afficherPlanning(taches, lundi) {
             carte.dataset.taskId = tache.id;
 
             carte.style.background =
-                couleursActivites[tache.category] || "#E8DED0";
+                couleursActivites[tache.category] || "#DFE7EF";
 
             if (tache.task_time) {
                 const heure = document.createElement("div");

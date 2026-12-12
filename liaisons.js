@@ -418,7 +418,7 @@ styleRdvLiaisons.textContent = `
         gap: 6px;
         padding-bottom: 10px;
         margin-bottom: 10px;
-        border-bottom: 1px solid #E8DED0;
+        border-bottom: 1px solid #DFE7EF;
     }
 
     .liste-rdv-planning:empty {

@@ -135,7 +135,7 @@ styleRoutines.textContent = `
 
     .sous-titre-routines {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 14px;
         margin-bottom: 25px;
     }
@@ -146,7 +146,7 @@ styleRoutines.textContent = `
         height: 36px;
         border: none;
         border-radius: 50%;
-        background: #65564A;
+        background: #42566B;
         color: white;
         font-size: 25px;
         cursor: pointer;
@@ -159,7 +159,7 @@ styleRoutines.textContent = `
     .rubrique-routines {
 
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 12px;
         overflow: hidden;
         margin-bottom: 12px;
@@ -174,7 +174,7 @@ styleRoutines.textContent = `
         width: 100%;
         box-sizing: border-box;
         border: none;
-        color: #65564A;
+        color: #42566B;
         text-align: left;
         font-family: inherit;
         cursor: pointer;
@@ -226,14 +226,14 @@ styleRoutines.textContent = `
 
     .routine-vide {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         margin: 0;
     }
 
     .message-routines {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         margin-bottom: 12px;
     }
@@ -472,8 +472,8 @@ styleFormulaireRoutine.textContent = `
 
     .formulaire-routine {
 
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         border-radius: 16px;
         padding: 24px;
         width: 100%;
@@ -496,10 +496,10 @@ styleFormulaireRoutine.textContent = `
         width: 100%;
         box-sizing: border-box;
         padding: 12px;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 8px;
         background: white;
-        color: #65564A;
+        color: #42566B;
         font-family: inherit;
         font-size: 16px;
         margin-bottom: 18px;
@@ -524,8 +524,8 @@ styleFormulaireRoutine.textContent = `
     .jour-routine {
 
         padding: 12px 0;
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         border: none;
         border-radius: 7px;
         font-size: 12px;
@@ -534,13 +534,13 @@ styleFormulaireRoutine.textContent = `
 
     .jour-routine.selectionne {
 
-        background: #65564A;
+        background: #42566B;
         color: white;
     }
 
     .precision-routine {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
         margin-bottom: 20px;
     }
@@ -565,13 +565,13 @@ styleFormulaireRoutine.textContent = `
 
     .annuler-routine {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
     }
 
     .enregistrer-routine {
 
-        background: #65564A;
+        background: #42566B;
         color: white;
     }
 
@@ -821,7 +821,7 @@ function actualiserCouleurRoutine() {
     document.getElementById(
         "couleur-routine"
     ).style.backgroundColor =
-        activite?.couleur || "#E8DED0";
+        activite?.couleur || "#DFE7EF";
 }
 
 
@@ -1028,12 +1028,12 @@ styleListeRoutines.textContent = `
         align-items: flex-start;
         gap: 12px;
         padding: 13px 0;
-        color: #65564A;
+        color: #42566B;
     }
 
     .ligne-routine + .ligne-routine {
 
-        border-top: 1px solid #E8DED0;
+        border-top: 1px solid #DFE7EF;
     }
 
     .ligne-routine:first-child {
@@ -1062,14 +1062,14 @@ styleListeRoutines.textContent = `
 
     .frequence-ligne-routine {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
         line-height: 1.5;
     }
 
     .notes-ligne-routine {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
         margin-top: 6px;
         white-space: pre-wrap;
@@ -1083,7 +1083,7 @@ styleListeRoutines.textContent = `
     .statut-routine {
 
         font-size: 11px;
-        color: #89796B;
+        color: #5D7388;
         margin-top: 5px;
     }
 
@@ -1808,13 +1808,13 @@ styleActionsRoutines.textContent = `
         border: none;
         border-radius: 7px;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         cursor: pointer;
     }
 
     .bouton-action-routine:hover {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .bouton-action-routine:disabled {
@@ -2545,14 +2545,14 @@ styleSuppressionRoutine.textContent = `
         padding: 15px;
         margin-bottom: 12px;
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 10px;
         cursor: pointer;
     }
 
     .choix-suppression-routine:has(input:checked) {
-        background: #F0E8DE;
-        border-color: #B4A293;
+        background: #E5ECF3;
+        border-color: #7894AE;
     }
 
     .choix-suppression-routine input {
@@ -2561,7 +2561,7 @@ styleSuppressionRoutine.textContent = `
         margin: 3px 0 0;
         padding: 0;
         flex-shrink: 0;
-        accent-color: #65564A;
+        accent-color: #42566B;
     }
 
     .choix-suppression-routine strong {
@@ -2573,7 +2573,7 @@ styleSuppressionRoutine.textContent = `
 
     .choix-suppression-routine small {
         display: block;
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
         line-height: 1.5;
     }

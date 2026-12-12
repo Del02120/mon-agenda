@@ -19,8 +19,8 @@ styleAgenda.textContent = `
     }
 
     .navigation-agenda button {
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         border: none;
         border-radius: 9px;
         padding: 10px 15px;
@@ -45,16 +45,16 @@ styleAgenda.textContent = `
     .nom-jour-agenda {
         text-align: center;
         font-size: 13px;
-        color: #89796B;
+        color: #5D7388;
         padding: 8px 0;
     }
 
     .jour-agenda {
         min-height: 65px;
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 8px;
-        color: #65564A;
+        color: #42566B;
         font-size: 17px;
         cursor: pointer;
         display: flex;
@@ -65,16 +65,16 @@ styleAgenda.textContent = `
     }
 
     .jour-agenda:hover {
-        background: #F3EDE4;
+        background: #EAF0F5;
     }
 
     .aujourdhui-agenda {
-        border: 2px solid #B4A293;
+        border: 2px solid #7894AE;
         font-weight: bold;
     }
 
     .jour-selectionne-agenda {
-        background: #B4A293 !important;
+        background: #7894AE !important;
         color: white;
     }
 
@@ -94,9 +94,9 @@ styleAgenda.textContent = `
     .retour-agenda {
         display: block;
         margin: 0 auto 20px;
-        border: 1px solid #B4A293;
+        border: 1px solid #7894AE;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         border-radius: 8px;
         padding: 8px 15px;
         cursor: pointer;
@@ -117,7 +117,7 @@ styleAgenda.textContent = `
 
     .rdv-agenda {
         background: #EAA5A5;
-        color: #65564A;
+        color: #42566B;
         padding: 12px;
         border-radius: 8px;
         margin-bottom: 8px;
@@ -141,7 +141,7 @@ styleAgenda.textContent = `
     }
 
     .semaine-agenda {
-        background: #E8DED0;
+        background: #DFE7EF;
         border-radius: 10px;
         padding: 15px;
         margin-bottom: 15px;
@@ -149,7 +149,7 @@ styleAgenda.textContent = `
 
     .semaine-agenda small {
         display: block;
-        color: #89796B;
+        color: #5D7388;
         margin-bottom: 5px;
     }
 
@@ -657,7 +657,7 @@ styleFormulaireRdv.textContent = `
         height: 36px;
         border: none;
         border-radius: 50%;
-        background: #65564A;
+        background: #42566B;
         color: white;
         font-size: 24px;
         cursor: pointer;
@@ -676,8 +676,8 @@ styleFormulaireRdv.textContent = `
     }
 
     .formulaire-rdv {
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         border-radius: 18px;
         padding: 25px;
         width: 100%;
@@ -700,8 +700,8 @@ styleFormulaireRdv.textContent = `
         width: 100%;
         box-sizing: border-box;
         background: white;
-        color: #65564A;
-        border: 1px solid #E8DED0;
+        color: #42566B;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
         padding: 12px;
         font-size: 16px;
@@ -721,7 +721,7 @@ styleFormulaireRdv.textContent = `
     }
 
     .bloc-recurrence-rdv {
-        background: #F0E9DF;
+        background: #E5ECF3;
         padding: 14px;
         border-radius: 10px;
         margin-bottom: 18px;
@@ -747,12 +747,12 @@ styleFormulaireRdv.textContent = `
     }
 
     .annuler-rdv {
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
     }
 
     .enregistrer-rdv {
-        background: #65564A;
+        background: #42566B;
         color: white;
     }
 
@@ -1767,7 +1767,7 @@ styleActionsRdv.textContent = `
     .actions-rdv-agenda button {
         background: transparent;
         border: none;
-        color: #65564A;
+        color: #42566B;
         font-size: 19px;
         padding: 5px 8px;
         border-radius: 6px;
@@ -2531,7 +2531,7 @@ stylePorteeRdv.textContent = `
         align-items: center;
         gap: 10px;
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
         padding: 14px;
         margin-bottom: 10px;
@@ -2542,7 +2542,7 @@ stylePorteeRdv.textContent = `
     .choix-portee-rdv input {
         width: auto;
         margin: 0;
-        accent-color: #65564A;
+        accent-color: #42566B;
     }
 
     .choix-portee-rdv span {
@@ -2551,7 +2551,7 @@ stylePorteeRdv.textContent = `
 
     .description-portee-rdv {
         font-size: 14px;
-        color: #89796B;
+        color: #5D7388;
         margin-bottom: 20px;
     }
 
@@ -3439,8 +3439,8 @@ styleTypesSemaines.textContent = `
 
     .bandeau-type-semaine.non-definie {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
     }
 
     .icone-type-semaine {
@@ -3496,11 +3496,11 @@ styleTypesSemaines.textContent = `
 
         width: 100%;
         box-sizing: border-box;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
         padding: 12px;
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         font-family: inherit;
         font-size: 16px;
         margin-bottom: 18px;

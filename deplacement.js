@@ -8,7 +8,7 @@ styleDeplacement.textContent = `
     .poignee-postit {
         border: none;
         background: transparent;
-        color: #89796B;
+        color: #5D7388;
         font-size: 21px;
         padding: 5px;
         cursor: grab;
@@ -37,7 +37,7 @@ styleDeplacement.textContent = `
     }
 
     .cible-deplacement {
-        outline: 2px dashed #89796B;
+        outline: 2px dashed #5D7388;
         outline-offset: 2px;
     }
 `;

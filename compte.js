@@ -32,8 +32,8 @@
         }
 
         .formulaire-compte {
-            background: #FAF8F3;
-            border: 1px solid #E8DED0;
+            background: #F7F8FA;
+            border: 1px solid #DFE7EF;
             border-radius: 18px;
             padding: 24px;
             width: 100%;
@@ -41,7 +41,7 @@
             max-height: 85vh;
             overflow-y: auto;
             box-sizing: border-box;
-            color: #65564A;
+            color: #42566B;
         }
 
         .formulaire-compte h3 {
@@ -70,10 +70,10 @@
             width: 100%;
             box-sizing: border-box;
             padding: 13px 48px 13px 12px;
-            border: 1px solid #E8DED0;
+            border: 1px solid #DFE7EF;
             border-radius: 9px;
             background: white;
-            color: #65564A;
+            color: #42566B;
             font-size: 16px;
             margin: 0;
         }
@@ -85,7 +85,7 @@
             transform: translateY(-50%);
             background: transparent;
             border: none;
-            color: #89796B;
+            color: #5D7388;
             padding: 8px;
             cursor: pointer;
             display: flex;
@@ -93,7 +93,7 @@
         }
 
         .precision-compte {
-            color: #89796B;
+            color: #5D7388;
             font-size: 13px !important;
         }
 
@@ -113,12 +113,12 @@
         }
 
         .annuler-compte {
-            background: #E8DED0;
-            color: #65564A;
+            background: #DFE7EF;
+            color: #42566B;
         }
 
         .valider-compte {
-            background: #65564A;
+            background: #42566B;
             color: white;
         }
 

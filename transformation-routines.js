@@ -24,10 +24,10 @@ styleTransformationRoutine.textContent = `
         width: 100%;
         padding: 12px;
         margin: 0 0 16px;
-        border: 1px solid #B4A293;
+        border: 1px solid #7894AE;
         border-radius: 9px;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         font-family: inherit;
         font-size: 14px;
         cursor: pointer;
@@ -36,13 +36,13 @@ styleTransformationRoutine.textContent = `
 
     .bouton-transformation-routine:hover {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .precision-transformation-routine {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         padding: 12px;
         border-radius: 9px;
         font-size: 13px;

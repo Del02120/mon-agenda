@@ -29,12 +29,12 @@ styleNotes.textContent = `
     .entete-notes h2 {
 
         margin: 0 0 6px;
-        color: #65564A;
+        color: #42566B;
     }
 
     .sous-titre-notes {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         margin: 0;
     }
@@ -45,7 +45,7 @@ styleNotes.textContent = `
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: #65564A;
+        background: #42566B;
         color: white;
         border: none;
         border-radius: 9px;
@@ -67,7 +67,7 @@ styleNotes.textContent = `
         position: absolute;
         left: 13px;
         top: 14px;
-        color: #89796B;
+        color: #5D7388;
         pointer-events: none;
     }
 
@@ -80,7 +80,7 @@ styleNotes.textContent = `
 
     .rubrique-notes {
 
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 12px;
         overflow: hidden;
         margin-bottom: 12px;
@@ -95,7 +95,7 @@ styleNotes.textContent = `
         width: 100%;
         padding: 15px;
         border: none;
-        color: #65564A;
+        color: #42566B;
         font-family: inherit;
         font-size: 16px;
         text-align: left;
@@ -131,7 +131,7 @@ styleNotes.textContent = `
 
     .notes-vides {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
         padding: 8px;
         margin: 0;
@@ -147,8 +147,8 @@ styleNotes.textContent = `
 
     .carte-note {
 
-        background: #FAF8F3;
-        border: 1px solid #E8DED0;
+        background: #F7F8FA;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
         padding: 14px;
         min-width: 0;
@@ -157,7 +157,7 @@ styleNotes.textContent = `
 
     .carte-note h4 {
 
-        color: #65564A;
+        color: #42566B;
         font-size: 16px;
         margin: 0 0 10px;
         font-weight: 500;
@@ -167,14 +167,14 @@ styleNotes.textContent = `
 
         font-size: 14px;
         line-height: 1.6;
-        color: #65564A;
+        color: #42566B;
         white-space: pre-wrap;
     }
 
     .semaine-carte-note {
 
         font-size: 12px;
-        color: #89796B;
+        color: #5D7388;
         margin-top: 12px;
     }
 
@@ -195,13 +195,13 @@ styleNotes.textContent = `
         border: none;
         border-radius: 6px;
         padding: 8px;
-        color: #89796B;
+        color: #5D7388;
         cursor: pointer;
     }
 
     .action-note:hover {
 
-        background: #E8DED0;
+        background: #DFE7EF;
     }
 
     .fenetre-note {
@@ -222,10 +222,10 @@ styleNotes.textContent = `
         width: 100%;
         min-height: 160px;
         padding: 13px;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         font-family: inherit;
         font-size: 16px;
         line-height: 1.6;
@@ -238,10 +238,10 @@ styleNotes.textContent = `
         width: 100%;
         padding: 13px;
         margin-bottom: 20px;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 9px;
-        background: #FAF8F3;
-        color: #65564A;
+        background: #F7F8FA;
+        color: #42566B;
         font-family: inherit;
         font-size: 16px;
         box-sizing: border-box;
@@ -252,7 +252,7 @@ styleNotes.textContent = `
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #89796B;
+        color: #5D7388;
         font-size: 12px;
         line-height: 1.5;
         margin: 9px 0 22px;
@@ -261,14 +261,14 @@ styleNotes.textContent = `
     .aide-semaine-note {
 
         font-size: 12px;
-        color: #89796B;
+        color: #5D7388;
         line-height: 1.5;
         margin: -10px 0 16px;
     }
 
     .message-notes {
 
-        color: #89796B;
+        color: #5D7388;
         font-size: 13px;
     }
 
@@ -687,7 +687,7 @@ function actualiserCouleurNote() {
 
         couleursActivites[activiteNote.value] ||
 
-        "#FAF8F3";
+        "#F7F8FA";
 
 }
 
@@ -1769,7 +1769,7 @@ styleNotesAgenda.textContent = `
         margin-top: 18px;
         padding: 18px;
         background: white;
-        border: 1px solid #E8DED0;
+        border: 1px solid #DFE7EF;
         border-radius: 12px;
     }
 
@@ -1779,7 +1779,7 @@ styleNotesAgenda.textContent = `
         align-items: center;
         gap: 10px;
         margin-bottom: 15px;
-        color: #65564A;
+        color: #42566B;
     }
 
     .entete-notes-agenda h3 {
@@ -1793,13 +1793,13 @@ styleNotesAgenda.textContent = `
     .compteur-notes-agenda {
 
         font-size: 13px;
-        color: #89796B;
+        color: #5D7388;
     }
 
     .periode-notes-agenda {
 
         font-size: 12px;
-        color: #89796B;
+        color: #5D7388;
         margin: -5px 0 15px;
     }
 
@@ -1808,7 +1808,7 @@ styleNotesAgenda.textContent = `
         padding: 13px;
         margin-bottom: 10px;
         border-radius: 9px;
-        color: #65564A;
+        color: #42566B;
         overflow-wrap: anywhere;
     }
 
@@ -1848,7 +1848,7 @@ styleNotesAgenda.textContent = `
 
     .actions-note-agenda .action-note {
 
-        color: #65564A;
+        color: #42566B;
     }
 
     .actions-note-agenda .action-note:hover {
@@ -1941,7 +1941,7 @@ function creerCarteNoteAgenda(note) {
 
         couleursActivites[note.category] ||
 
-        "#E8DED0";
+        "#DFE7EF";
 
 
     const activite = document.createElement("div");
@@ -2328,8 +2328,8 @@ stylePostitDepuisNote.textContent = `
 
     .origine-postit-note {
 
-        background: #E8DED0;
-        color: #65564A;
+        background: #DFE7EF;
+        color: #42566B;
         border-radius: 9px;
         padding: 12px;
         margin-bottom: 18px;
@@ -2340,7 +2340,7 @@ stylePostitDepuisNote.textContent = `
     .destination-postit-note {
 
         margin-bottom: 18px;
-        color: #65564A;
+        color: #42566B;
     }
 
     .destination-postit-note label {
@@ -2358,7 +2358,7 @@ stylePostitDepuisNote.textContent = `
         width: 18px;
         height: 18px;
         margin: 0;
-        accent-color: #65564A;
+        accent-color: #42566B;
         flex-shrink: 0;
     }
 
@@ -2366,7 +2366,7 @@ stylePostitDepuisNote.textContent = `
 
         font-size: 12px;
         line-height: 1.5;
-        color: #89796B;
+        color: #5D7388;
         margin: -10px 0 18px;
     }
 
@@ -2376,7 +2376,7 @@ stylePostitDepuisNote.textContent = `
         bottom: 25px;
         left: 50%;
         transform: translateX(-50%);
-        background: #65564A;
+        background: #42566B;
         color: white;
         border-radius: 10px;
         padding: 14px 20px;

@@ -16,7 +16,7 @@ styleActionsPlanning.textContent = `
     .actions-postit-planning button {
         border: none;
         background: transparent;
-        color: #65564A;
+        color: #42566B;
         font-size: 17px;
         padding: 5px 7px;
         cursor: pointer;
@@ -32,7 +32,7 @@ styleActionsPlanning.textContent = `
     }
 
     .ajout-planning:hover {
-        background: #FAF8F3;
+        background: #F7F8FA;
     }
 `;
 
@@ -251,7 +251,7 @@ styleGlisserPlanning.textContent = `
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
-        color: #89796B !important;
+        color: #5D7388 !important;
         font-size: 21px !important;
     }
 
@@ -270,17 +270,17 @@ styleGlisserPlanning.textContent = `
     }
 
     .colonne-cible-planning {
-        background: #F3EDE4;
-        outline: 2px dashed #B4A293;
+        background: #EAF0F5;
+        outline: 2px dashed #7894AE;
         outline-offset: -2px;
     }
 
     .insertion-avant-planning {
-        box-shadow: 0 -3px 0 #89796B;
+        box-shadow: 0 -3px 0 #5D7388;
     }
 
     .insertion-apres-planning {
-        box-shadow: 0 3px 0 #89796B;
+        box-shadow: 0 3px 0 #5D7388;
     }
 `;
 

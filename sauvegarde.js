@@ -14,7 +14,7 @@ informationSauvegarde.className =
     "precision-parametres";
 
 informationSauvegarde.style.padding = "10px";
-informationSauvegarde.style.background = "#FAF8F3";
+informationSauvegarde.style.background = "#F7F8FA";
 informationSauvegarde.style.borderRadius = "8px";
 
 boutonSauvegarde.after(informationSauvegarde);
@@ -257,7 +257,7 @@ fenetreRestauration.innerHTML = `
 
         <div id="recapitulatif-restauration"
              hidden
-             style="background:#FAF8F3;
+             style="background:#F7F8FA;
                     padding:15px;
                     border-radius:9px;
                     line-height:1.8;
@@ -380,7 +380,7 @@ async function verifierFichierRestauration() {
 
     boutonAnnulerRestauration.disabled = true;
 
-    messageRestauration.style.color = "#89796B";
+    messageRestauration.style.color = "#5D7388";
 
     messageRestauration.textContent =
         "Vérification du fichier…";
@@ -663,8 +663,8 @@ const panneauSecuriteRestauration =
 panneauSecuriteRestauration.hidden = true;
 
 panneauSecuriteRestauration.style.cssText = `
-    background:#FAF8F3;
-    border:1px solid #E8DED0;
+    background:#F7F8FA;
+    border:1px solid #DFE7EF;
     border-radius:9px;
     padding:15px;
     margin:15px 0;
@@ -679,9 +679,9 @@ panneauSecuriteRestauration.innerHTML = `
     <button type="button"
             id="sauvegarde-securite-restauration"
             style="width:100%;margin:12px 0;
-                   padding:12px;border:1px solid #B4A293;
+                   padding:12px;border:1px solid #7894AE;
                    border-radius:8px;background:white;
-                   color:#65564A;cursor:pointer;">
+                   color:#42566B;cursor:pointer;">
 
         Télécharger la sauvegarde de sécurité
 
@@ -832,7 +832,7 @@ async function creerSauvegardeSecurite() {
     champFichierRestauration.disabled = true;
 
     messageSauvegardeSecurite.style.color =
-        "#89796B";
+        "#5D7388";
 
     messageSauvegardeSecurite.textContent =
         "Préparation de la sauvegarde de sécurité…";
@@ -1062,7 +1062,7 @@ boutonValiderRestauration.addEventListener("click", async () => {
             throw new Error("La session a changé. Recommence la procédure.");
         }
         
-        messageRestauration.style.color = "#89796B";
+        messageRestauration.style.color = "#5D7388";
         messageRestauration.textContent = "Restauration en cours…";
         appelLance = true;
         const { data, error } = await db.rpc("restaurer_mon_essentiel_securise", {

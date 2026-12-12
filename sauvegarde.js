@@ -1,5 +1,5 @@
 // ==================================================
-// MON ESSENTIEL — SAUVEGARDE ET RESTAURATION
+// MON AGENDA — SAUVEGARDE ET RESTAURATION
 // ==================================================
 
 let sauvegardeEnCours = false;
@@ -34,7 +34,7 @@ async function afficherDerniereSauvegarde() {
         if (!session) return;
 
         const date = localStorage.getItem(
-            "mon-essentiel-sauvegarde-" + session.user.id
+            "mon-agenda-sauvegarde-" + session.user.id
         );
 
         if (date) {
@@ -95,9 +95,10 @@ async function sauvegarderMonEssentiel() {
             "settings"
         ];
 
-        if (
+                if (
             !data ||
-            data.application !== "Mon essentiel" ||
+            data.application !== "Mon agenda" ||
+            data.proprietaire !== session.user.id ||
             data.version !== 1 ||
             !data.donnees ||
             !tables.every(
@@ -121,7 +122,7 @@ async function sauvegarderMonEssentiel() {
         lien.href = url;
 
         lien.download =
-            "Mon-essentiel-" +
+            "Mon-agenda-" +
             dateLocale() +
             ".json";
 
@@ -138,7 +139,7 @@ async function sauvegarderMonEssentiel() {
         try {
 
             localStorage.setItem(
-                "mon-essentiel-sauvegarde-" +
+                "mon-agenda-sauvegarde-" +
                 session.user.id,
                 data.date_sauvegarde
             );
@@ -247,7 +248,7 @@ fenetreRestauration.innerHTML = `
 
         <p class="precision-parametres">
             Sélectionne un fichier de sauvegarde
-            de Mon essentiel.
+            de Mon agenda.
         </p>
 
         <input type="file"
@@ -400,18 +401,23 @@ async function verifierFichierRestauration() {
 
         if (
             !sauvegarde ||
-            sauvegarde.application !== "Mon essentiel" ||
+            sauvegarde.application !== "Mon agenda" ||
             sauvegarde.version !== 1 ||
             !sauvegarde.donnees
         ) {
 
             throw new Error(
                 "Ce fichier n'est pas une sauvegarde " +
-                "compatible avec Mon essentiel."
+                "compatible avec Mon agenda."
             );
 
         }
-
+        if (sauvegarde.proprietaire !== session.user.id) {
+            throw new Error(
+                "Cette sauvegarde appartient à un autre compte " +
+                "ou son propriétaire ne peut pas être vérifié."
+            );
+        }
         const dateSauvegarde =
             new Date(sauvegarde.date_sauvegarde);
 
@@ -714,7 +720,7 @@ panneauSecuriteRestauration.innerHTML = `
                    disabled>
 
             <span>
-                J'ai fermé Mon essentiel
+                J'ai fermé Mon agenda
                 sur mes autres appareils.
             </span>
 
@@ -852,8 +858,9 @@ async function creerSauvegardeSecurite() {
         if (error) throw error;
 
         if (
-            !data ||
-            data.application !== "Mon essentiel" ||
+                        !data ||
+            data.application !== "Mon agenda" ||
+            data.proprietaire !== session.user.id ||
             data.version !== 1 ||
             !data.donnees ||
             !tablesRestauration.every(table =>
@@ -895,7 +902,7 @@ async function creerSauvegardeSecurite() {
         lien.href = url;
 
         lien.download =
-            "Mon-essentiel-SECURITE-" +
+            "Mon-agenda-SECURITE-" +
             new Date().toISOString()
                 .replace(/[:.]/g, "-") +
             ".json";
@@ -1073,7 +1080,7 @@ boutonValiderRestauration.addEventListener("click", async () => {
         if (error) throw error;
         if (!data || data.success !== true) throw new Error("Résultat non confirmé");
         rechargement = true;
-        alert("Restauration réussie. Mon essentiel va se recharger.");
+        alert("Restauration réussie. Mon agenda va se recharger.");
         window.location.reload();
     } catch (error) {
         console.error(error);

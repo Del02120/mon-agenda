@@ -261,7 +261,13 @@ async function chargerPlanning() {
             !session ||
             numero !== numeroChargementPlanning
         ) return;
+        const activitesPersonnelles =
+            await MonAgendaActivites.charger();
 
+        if (
+            numero !== numeroChargementPlanning ||
+            lundi !== lundiPlanning
+        ) return;
         const [resultatTaches, resultatSemaine] =
             await Promise.all([
 
@@ -316,7 +322,9 @@ async function chargerPlanning() {
 
             aujourdHui: dateLocale(),
 
-            taches: taches
+                        taches: taches,
+
+            activites: activitesPersonnelles
 
         });
 
@@ -482,8 +490,9 @@ function afficherPlanning(taches, lundi) {
             carte.className = "postit-planning";
             carte.dataset.taskId = tache.id;
 
-            carte.style.background =
-                couleursActivites[tache.category] || "#DFE7EF";
+                        carte.style.background =
+                MonAgendaActivites.trouver(tache.category)?.couleur
+                || "#DFE7EF";
 
             if (tache.task_time) {
                 const heure = document.createElement("div");

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Mon essentiel",
-  "short_name": "Mon essentiel",
+  "name": "Mon agenda",
+  "short_name": "Mon agenda",
   "description": "Mon quotidien, à mon rythme",
   "lang": "fr",
   "start_url": "./",

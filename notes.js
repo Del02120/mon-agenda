@@ -1979,16 +1979,20 @@ function creerCarteNoteAgenda(note) {
 
     carte.style.background =
 
-        couleursActivites[note.category] ||
+    MonAgendaActivites.trouver(note.category)?.couleur ||
 
-        "#DFE7EF";
+    "#DFE7EF";
 
 
     const activite = document.createElement("div");
 
     activite.className = "activite-note-agenda";
 
-    activite.textContent = note.category;
+    activite.textContent =
+
+    MonAgendaActivites.trouver(note.category)?.nom ||
+
+    note.category;
 
 
     const titre = document.createElement("div");
@@ -2139,7 +2143,13 @@ async function chargerNotesAgenda() {
 
         const session = await sessionActive();
 
-        if (!session) return;
+if (!session) return;
+
+const activitesPersonnelles =
+    await MonAgendaActivites.charger();
+
+if (numero !== numeroChargementNotesAgenda ||
+    lundi !== debutSemaine(jourSelectionneAgenda)) return;
 
 
         const { data, error } = await db
@@ -2196,11 +2206,15 @@ async function chargerNotesAgenda() {
 
         const signature = JSON.stringify({
 
-            lundi,
+    utilisateur: session.user.id,
 
-            notes
+    lundi,
 
-        });
+    notes,
+
+    activites: activitesPersonnelles
+
+});
 
 
         if (

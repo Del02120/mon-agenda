@@ -1031,6 +1031,23 @@ document.getElementById("rdv-date")
 
 function ouvrirRdv() {
 
+    if (enregistrementRdvEnCours) return false;
+
+    const activites = MonAgendaActivites.liste();
+
+    if (!activites || activites.length === 0) {
+
+        window.alert(
+            "Les activités sont en cours de chargement. Réessaie dans quelques instants."
+        );
+
+        chargerAgenda();
+
+        return false;
+    }
+
+    remplirActivitesRdv();
+
     formulaireRdv.reset();
 
     document.getElementById("titre-formulaire-rdv")
@@ -1047,6 +1064,8 @@ function ouvrirRdv() {
     fenetreRdv.hidden = false;
 
     document.getElementById("rdv-titre").focus();
+
+return true;
 }
 
 function fermerRdv() {
@@ -1618,12 +1637,18 @@ chargerAgenda = async function() {
 
         if (!session) {
 
-            message.textContent = "";
+    message.textContent = "";
 
-            return;
-        }
+    return;
+}
 
-        const [resultatRdv, resultatSemaines] =
+await MonAgendaActivites.charger();
+
+if (numero !== numeroChargementAgenda) {
+    return;
+}
+
+const [resultatRdv, resultatSemaines] =
             await Promise.all([
 
                 recupererRdvPeriode(
@@ -1830,7 +1855,7 @@ boutonAjouterRdv.addEventListener("click", () => {
 
 function modifierRdvSimple(rdv) {
 
-    ouvrirRdv();
+    if (!ouvrirRdv()) return;
 
     rdvEnModification = rdv;
 
@@ -2170,7 +2195,7 @@ function modifierOccurrenceRdv(rdv) {
 
     if (enregistrementRdvEnCours) return;
 
-    ouvrirRdv();
+    if (!ouvrirRdv()) return;
 
     rdvEnModification = null;
     occurrenceRdvEnModification = rdv;
@@ -2283,7 +2308,8 @@ formulaireRdv.addEventListener("submit", async event => {
         title: titre,
 
         category:
-            document.getElementById("rdv-activite").value,
+    document.getElementById("rdv-activite").value
+    || null,
 
         location:
             document.getElementById("rdv-lieu")
@@ -3036,10 +3062,10 @@ function modifierSerieRdv(rdv, portee) {
         return;
     }
 
-    ouvrirRdv();
+    if (!ouvrirRdv()) return;
 
-    rdvEnModification = null;
-    occurrenceRdvEnModification = null;
+rdvEnModification = null;
+occurrenceRdvEnModification = null;
 
     serieRdvEnModification = {
         rdv,

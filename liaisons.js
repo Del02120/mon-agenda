@@ -354,25 +354,7 @@ afficherBandeauSemaine = function (
 
 };
 
-    const precisionActuelle = conteneur.querySelector(
-        ".precision-type-semaine"
-    )?.textContent || "";
-
-    // Conserver les bandeaux identiques
-    // de l'accueil et du planning
-
-    if (
-        !action &&
-        titreActuel === type &&
-        precisionActuelle === precision
-    ) return;
-
-    afficherBandeauAvantStabilisation(
-        conteneur,
-        semaine,
-        action
-    );
-};
+   
 
 
 // Charger le planning dès son ouverture

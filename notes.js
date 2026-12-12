@@ -762,6 +762,8 @@ function ouvrirNote() {
 
     formulaireNote.reset();
 
+    remplirActivitesNote();
+
     document.getElementById("note-contenu").value = "";
 
     document.getElementById(
@@ -1263,13 +1265,31 @@ const ouvrirNoteAvantEnregistrement = ouvrirNote;
 
 ouvrirNote = function() {
 
-    if (enregistrementNoteEnCours) return;
+    if (enregistrementNoteEnCours ||
+        suppressionNoteEnCours) return false;
+
+    const activites = MonAgendaActivites.liste();
+
+    if (!activites || activites.length === 0) {
+
+        window.alert(
+            "Les activités sont en cours de chargement. " +
+            "Réessaie dans quelques instants."
+        );
+
+        chargerNotes();
+
+        return false;
+
+    }
 
     noteEnModification = null;
 
     ouvrirNoteAvantEnregistrement();
 
     boutonEnregistrerNote.textContent = "Enregistrer";
+
+    return true;
 
 };
 
@@ -1340,9 +1360,9 @@ function modifierNote(note) {
     ) return;
 
 
-    ouvrirNote();
+    if (!ouvrirNote()) return;
 
-    noteEnModification = { ...note };
+noteEnModification = { ...note };
 
 
     document.getElementById(

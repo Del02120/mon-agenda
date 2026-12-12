@@ -382,11 +382,13 @@ const listeRoutines =
 
 // Créer les six rubriques
 
-function afficherRubriquesRoutines() {
+function afficherRubriquesRoutines(
+    activites = activitesRoutines
+) {
 
     listeRoutines.replaceChildren();
 
-    activitesRoutines.forEach(activite => {
+    activites.forEach(activite => {
 
         const rubrique =
             document.createElement("div");
@@ -1408,7 +1410,10 @@ async function chargerRoutines() {
         const session = await sessionActive();
 
         if (!session) return;
+        const activitesPersonnelles =
+            await MonAgendaActivites.charger();
 
+        if (numero !== numeroChargementRoutines) return;
 
         const { data, error } = await db
 
@@ -1447,11 +1452,13 @@ async function chargerRoutines() {
         const nouvellesRoutines = data || [];
 
 
-        const signature = JSON.stringify({
+                const signature = JSON.stringify({
 
             utilisateur: session.user.id,
 
-            routines: nouvellesRoutines
+            routines: nouvellesRoutines,
+
+            activites: activitesPersonnelles
 
         });
 
@@ -1462,8 +1469,12 @@ async function chargerRoutines() {
             signature !== derniereSignatureRoutines
         ) {
 
-            routinesEnregistrees =
+                        routinesEnregistrees =
                 nouvellesRoutines;
+
+            afficherRubriquesRoutines(
+                activitesPersonnelles
+            );
 
             afficherRoutinesEnregistrees();
 

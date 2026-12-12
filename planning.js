@@ -381,34 +381,7 @@ async function chargerPlanning() {
             }
         }
 
-        // Actualiser le type de semaine
-
-        const bandeau = document.getElementById(
-            "type-semaine-planning"
-        );
-
-        if (
-            typeof afficherBandeauSemaine === "function"
-        ) {
-
-            const type =
-                semaine?.week_type || "À définir";
-
-            const precision =
-                semaine?.notes || "";
-
-            const titreActuel = bandeau.querySelector(
-                ".titre-type-semaine"
-            )?.textContent;
-
-            const precisionActuelle = bandeau.querySelector(
-                ".precision-type-semaine"
-            )?.textContent || "";
-
-            if (
-                titreActuel !== type ||
-                precisionActuelle !== precision
-            ) {
+        
 
                         // Actualiser le type de semaine
 

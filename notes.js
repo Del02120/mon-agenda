@@ -432,24 +432,27 @@ const rechercheNotes =
 
 // AFFICHER LES RUBRIQUES PAR ACTIVITE
 
-function afficherRubriquesNotes() {
+function afficherRubriquesNotes(
+    activites = MonAgendaActivites.liste() || activitesRoutines
+) {
 
     listeNotes.replaceChildren();
 
 
-    for (const activite of activitesRoutines) {
+    for (const activite of activites) {
 
         const rubrique =
             document.createElement("section");
 
         rubrique.className = "rubrique-notes";
 
-        rubrique.dataset.activite = activite.nom;
+        const idActivite = activite.id || activite.nom;
 
+rubrique.dataset.activite = idActivite;
 
         const ouverte =
 
-            rubriquesNotesOuvertes.has(activite.nom);
+            rubriquesNotesOuvertes.has(idActivite);
 
 
         const entete =
@@ -506,24 +509,20 @@ function afficherRubriquesNotes() {
 
             const estOuverte =
 
-                rubriquesNotesOuvertes.has(activite.nom);
+                rubriquesNotesOuvertes.has(idActivite);
 
 
             if (estOuverte) {
 
                 rubriquesNotesOuvertes.delete(
+    idActivite
+);
 
-                    activite.nom
+} else {
 
-                );
-
-            } else {
-
-                rubriquesNotesOuvertes.add(
-
-                    activite.nom
-
-                );
+    rubriquesNotesOuvertes.add(
+        idActivite
+    );
 
             }
 
